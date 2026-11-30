@@ -22,6 +22,12 @@ export default {
     if ((path === "/daemon-care" || path === "/daemon-care/" || path === "/daemon-care.html") && request.method === "GET") {
       return Response.redirect(new URL("/field-tech", request.url), 301);
     }
+    if ((path === "/privacy" || path === "/privacy/") && request.method === "GET") {
+      return env.ASSETS.fetch(new Request(new URL("/privacy.html", request.url), request));
+    }
+    if ((path === "/terms" || path === "/terms/") && request.method === "GET") {
+      return env.ASSETS.fetch(new Request(new URL("/terms.html", request.url), request));
+    }
     if ((path === "/admin" || path === "/admin/") && request.method === "GET") {
       return env.ASSETS.fetch(new Request(new URL("/admin.html", request.url), request));
     }
@@ -36,7 +42,7 @@ export default {
         d1_missing_tables: d1.missing,
         baseline_recovery_ready: d1.ready && d1.missing.length === 0,
         stripe_webhook_configured: Boolean(env.STRIPE_WEBHOOK_SECRET),
-        email_notifications: "disabled"
+        email_notifications: Boolean(env.RESEND_API_KEY && env.RESEND_FROM) ? "configured" : "disabled"
       });
     }
     if (path === "/api/preflight" && request.method === "POST") return createPreflight(request, env);
@@ -762,20 +768,47 @@ async function handleLead(request, env) {
   }
   const body = await readJson(request);
   if (!body) return json({ error: "Invalid request." }, 400);
-  if (String(body.website || "").trim()) return json({ ok: true }); // honeypot
+  if (String(body.website || "").trim()) return json({ ok: true, stored: false });
   const name = clean(body.name, 120);
   const email = clean(body.email, 254).toLowerCase();
-  const requestType = clean(body.requestType || "Pilot inquiry", 80);
-  const isQuickExecutiveRequest = requestType === "Executive Brief + Capability Statement";
-  const company = clean(body.company || (isQuickExecutiveRequest ? "Executive brief request" : ""), 160);
-  const pain = clean(body.pain || (isQuickExecutiveRequest ? "Please send the DAEMON ACE Executive Brief and Capability Statement." : ""), 3000);
-  if (!name || !company || !pain || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return json({ error: "Please complete all required fields with a valid email address." }, 400);
+  const requestType = clean(body.requestType || "General inquiry", 80);
+  const company = clean(body.company || "Not provided", 160);
+  const pain = clean(body.pain, 3000);
+  if (!name || !pain || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    return json({ error: "Please provide your name, a valid email address and a short message." }, 400);
   }
-  await env.DB.prepare(
+  const inserted = await env.DB.prepare(
     "INSERT INTO leads (name, email, company, request_type, pain, status, created_at) VALUES (?, ?, ?, ?, ?, 'new', datetime('now'))"
   ).bind(name, email, company, requestType, pain).run();
-  return json({ ok: true, stored: true });
+
+  let emailSent = false;
+  if (env.RESEND_API_KEY && env.RESEND_FROM) {
+    try {
+      const notice = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: env.RESEND_FROM,
+          to: [env.LEADS_TO_EMAIL || "daemonengineeringsolutions@gmail.com"],
+          subject: "Website inquiry: " + requestType,
+          text: [
+            "A new website inquiry was stored in the DAEMON intake queue.",
+            "Name: " + name,
+            "Email: " + email,
+            "Organization: " + company,
+            "Request type: " + requestType,
+            "",
+            "Message:",
+            pain
+          ].join("\\n")
+        })
+      });
+      emailSent = notice.ok;
+    } catch (error) {
+      console.error("Lead notification delivery failed:", error);
+    }
+  }
+  return json({ ok: true, stored: true, email_sent: emailSent, notification_configured: Boolean(env.RESEND_API_KEY && env.RESEND_FROM) });
 }
 
 async function adminLogin(request, env) {
