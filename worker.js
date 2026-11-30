@@ -514,8 +514,7 @@ async function createPreflight(request, env) {
     return json({ error: "approved_egress_cidrs must contain at most 100 valid IPv4/IPv6 addresses or CIDRs." }, 400);
   }
   const approvedEgressCidrs = [...new Set(requestedEgress.map(value => value.trim()))].sort();
-  const egressPolicyDigest = await sha256Hex(approvedEgressCidrs.join("
-"));
+  const egressPolicyDigest = await sha256Hex(approvedEgressCidrs.join("\n"));
   const lower = manifest.toLowerCase(), findings = [];
   const add = (severity, code, title, recommendation) => findings.push({ severity, code, title, recommendation });
   if (/privileged:\s*true/.test(lower)) add("high","PRIVILEGED_CONTAINER","Privileged container enabled","Review whether host-level privileges are required.");
