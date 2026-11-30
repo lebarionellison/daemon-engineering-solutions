@@ -521,8 +521,7 @@ async function createPreflight(request, env) {
   if (/privileged:\s*true/.test(lower)) add("high","PRIVILEGED_CONTAINER","Privileged container enabled","Review whether host-level privileges are required.");
   if (/runasnonroot:\s*false/.test(lower) || /runasuser:\s*0\b/.test(lower)) add("high","ROOT_CONTAINER","Container may run as root","Use a non-root identity where supported.");
   if (/hostpath:/.test(lower)) add("high","HOST_PATH","HostPath volume detected","Review host filesystem exposure and mount scope.");
-  if (/image:\s*[^
-]+:latest\b/.test(lower)) add("medium","MUTABLE_IMAGE_TAG","Mutable image tag detected","Pin an image version or digest and verify provenance.");
+  if (/image:\s*[^\r\n]+:latest\b/.test(lower)) add("medium","MUTABLE_IMAGE_TAG","Mutable image tag detected","Pin an image version or digest and verify provenance.");
   if (/nodeport|loadbalancer|externalips:/.test(lower)) add("medium","PUBLIC_SERVICE","Potentially exposed service","Review ingress, network policy and external access.");
   if (/allowprivilegeescalation:\s*true/.test(lower)) add("medium","PRIVILEGE_ESCALATION","Privilege escalation allowed","Set allowPrivilegeEscalation to false where compatible.");
   if (!/resources:/.test(lower) && /kind:\s*(deployment|pod|statefulset)/.test(lower)) add("medium","MISSING_RESOURCES","Resource settings not detected","Define CPU and memory requests and evaluate limits.");
