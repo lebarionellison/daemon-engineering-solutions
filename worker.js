@@ -774,7 +774,7 @@ async function handleLead(request, env) {
   const requestType = clean(body.requestType || "General inquiry", 80);
   const company = clean(body.company || "Not provided", 160);
   const pain = clean(body.pain, 3000);
-  if (!name || !pain || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!name || !pain || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: "Please provide your name, a valid email address and a short message." }, 400);
   }
   const inserted = await env.DB.prepare(
@@ -800,7 +800,7 @@ async function handleLead(request, env) {
             "",
             "Message:",
             pain
-          ].join("\\n")
+          ].join("\n")
         })
       });
       emailSent = notice.ok;
