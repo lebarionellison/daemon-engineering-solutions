@@ -1,0 +1,35 @@
+name: DAEMON ACE Preflight Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  daemon-ace-review:
+    name: Local configuration heuristic review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run DAEMON ACE review
+        run: node daemon-ace-cli/daemon-ace.js scan .
+      - name: Upload review receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daemon-ace-review-receipt
+          path: daemon-ace-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
