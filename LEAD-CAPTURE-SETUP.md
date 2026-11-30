@@ -1,36 +1,45 @@
-# DAEMON ACE — Free lead inbox, D1 storage and booking setup
+# DAEMON Engineering Solutions — Website inquiry intake and email alerts
 
-The public site stays on its existing Cloudflare Workers address. Email notifications are intentionally disabled.
+## What is implemented
 
-## Included in the repository
-- Public inquiries are stored in Cloudflare D1.
-- Private dashboard at `/admin`.
-- Dashboard authentication uses a Cloudflare Worker secret named `DASHBOARD_PASSWORD` and a signed, HttpOnly, Secure, SameSite=Strict cookie (12-hour session).
-- Lead statuses: new, contacted, qualified and closed.
-- Admin API returns up to the latest 250 inquiries.
-- No lead notification emails are sent.
+- Public website inquiries submit to the Cloudflare Worker endpoint `POST /api/leads`.
+- The Worker validates the request and stores it in the existing Cloudflare D1 database bound as `DB`.
+- The private inquiry dashboard is available at `/admin` and requires the `DASHBOARD_PASSWORD` Worker secret.
+- The Worker can send an email notification through Resend after the D1 insert succeeds.
+- The public form reports whether the inquiry was stored and whether an email notification was actually sent.
+- If Resend is not configured, the inquiry is still stored in D1; the page explicitly says email alerts are not configured.
 
-## Required one-time Cloudflare setup
-1. Open Cloudflare Dashboard → **Workers & Pages → D1 SQL Database → Create database**.
-2. Name it `daemon-ace-leads`.
-3. Copy the new database's **Database ID**.
-4. Edit `wrangler.toml` in GitHub. Uncomment the `[[d1_databases]]` block and replace `REPLACE_WITH_REAL_D1_DATABASE_ID` with the exact ID from Cloudflare.
-5. Open the D1 database's **Console** and run all SQL from `migrations/0001_create_leads.sql`.
-6. Open **Workers & Pages → daemon-it-consulting → Settings → Variables and Secrets**. Add `DASHBOARD_PASSWORD` as a **secret**. Use a long, unique password and keep it private.
-7. Deploy the updated Worker using the existing Cloudflare deployment flow. Keep the Worker name `daemon-it-consulting`.
-8. Check `/api/health`; after the D1 binding is active it should report `lead_storage_configured: true`.
-9. Visit `/admin`, sign in, and submit a test inquiry from the public site.
+## Enable immediate inbox notifications
 
-Until the real D1 database ID is added, the schema is run, the password secret is set and the Worker is deployed, the public form will show a setup error rather than falsely claiming a lead was saved. These Cloudflare account actions cannot be completed from the GitHub repository.
+Email delivery requires a Resend account, a verified sending domain and Worker secrets. These account credentials must never be committed to GitHub.
 
-## Free Cal.com booking link
-Cal.com lists its individual plan as free forever, with one user, unlimited booking links and calendars, and unlimited meetings: https://cal.com/pricing
+1. Create or sign in to a Resend account at https://resend.com/.
+2. Add and verify a domain you control in Resend. Follow Resend's DNS instructions before using that domain as a sender.
+3. In Cloudflare Dashboard, open **Workers & Pages → daemon-engineering-solutions → Settings → Variables and Secrets**.
+4. Add the following as **secrets**:
+   - `RESEND_API_KEY`: the Resend API key.
+   - `RESEND_FROM`: a verified sender, for example `Daemon Engineering Solutions <notices@YOUR-VERIFIED-DOMAIN>`.
+5. Optionally add `LEADS_TO_EMAIL` as a variable with the inbox that should receive new inquiries. If omitted, the Worker sends to `daemonengineeringsolutions@gmail.com`.
+6. Save the settings and redeploy the Worker using the existing deployment workflow. Keep the deployment approval gate enabled.
+7. Submit a test inquiry from the homepage. The success message should say that the request was stored and the email notification was sent.
+8. Check `/api/health`; `email_notifications` should report `configured` when both required secrets are present.
 
-1. Create a free account at https://cal.com.
-2. Choose your public username and connect the calendar you want to use for availability.
-3. Create an event type: **DAEMON ACE — 15-Minute Introduction**, duration **15 minutes**.
-4. Set your available days and times, then save.
-5. Copy the public event URL (format: `https://cal.com/your-username/daemon-ace-intro`) and send me that exact URL. I will add it to the website. The public site will not publish a guessed booking URL.
+The Worker inserts the lead into D1 before attempting the notification. If Resend is unavailable or rejects the message, the inquiry remains in the D1 queue and the form will not claim an email was sent. Check the Resend logs and the `/admin` lead queue when troubleshooting.
 
-## Privacy and operations
-The dashboard is not in public navigation and requires its password. Keep that password private. Leads include contact information and business inquiry text; do not submit passwords, access tokens, private keys or sensitive infrastructure details. Stored fields are name, email, company, request type, inquiry text, status and timestamp. No IP address is stored. Email notifications remain off until a suitable free sending option is selected.
+## Lead storage and administration
+
+The Worker uses the existing D1 binding in `wrangler.toml`. Do not replace its database ID with a placeholder. The admin page lists recent leads and supports the existing statuses: new, contacted, qualified and closed.
+
+Keep `DASHBOARD_PASSWORD` configured as a long, unique secret. Do not share it or place it in source code. The public form does not require visitors to create an account.
+
+## Data collected
+
+The public form collects name, email, optional organization, inquiry type and message. A hidden honeypot field is used as a basic spam check. Do not invite visitors to submit passwords, API keys, private keys, confidential production manifests or sensitive personal information.
+
+Inquiry data is stored in Cloudflare D1. If email alerts are enabled, the notification content is sent to Resend for delivery to the configured inbox. Review the website Privacy Policy and the relevant provider terms before enabling the integration.
+
+## Current limitations
+
+- Email delivery is not active until the Resend secrets are configured in Cloudflare and the Worker is redeployed.
+- The site does not send SMS or guarantee instant human response.
+- The form is an inquiry intake channel, not an emergency support channel or secure document-upload portal.
