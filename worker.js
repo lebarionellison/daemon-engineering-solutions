@@ -241,8 +241,7 @@ async function generateProposal(request, env) {
   if (/allowprivilegeescalation:\s*true/i.test(proposed)) add("PRIVILEGE_ESCALATION", "Privilege escalation is enabled", "Disable privilege escalation where compatible.");
   if (/hostpath:/i.test(proposed)) add("HOST_PATH", "HostPath volume detected", "Review host filesystem exposure and mount scope.");
   if (/0\.0\.0\.0\/0/.test(proposed)) add("OPEN_INGRESS", "Broad 0.0.0.0/0 network rule detected", "Restrict ingress to approved source ranges.");
-  if (/image:\s*[^
-]+:latest\b/i.test(proposed)) add("MUTABLE_IMAGE_TAG", "Mutable image tag detected", "Pin an immutable image digest and verify provenance.");
+  if (/image:\s*[^\r\n]+:latest\b/i.test(proposed)) add("MUTABLE_IMAGE_TAG", "Mutable image tag detected", "Pin an immutable image digest and verify provenance.");
   if (!/resources:/i.test(proposed) && /kind:\s*(deployment|pod|statefulset)/i.test(proposed)) add("MISSING_RESOURCES", "Workload resource settings not detected", "Define workload CPU and memory requests and limits.");
   const id = crypto.randomUUID();
   const receipt = {
