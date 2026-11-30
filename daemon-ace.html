@@ -240,6 +240,48 @@ spec:
 <div class="stackPanel"><div class="kicker">06</div><h3>Remediation and implementation roadmap</h3><p>Prioritize corrective actions, identify automation opportunities and distinguish changes requiring human approval or integration work.</p></div>
 </div><div class="stackPanel" style="margin-top:18px"><div class="kicker">PROPOSED CUSTOMER REPORT</div><h3>A deliverable the customer can review and act on.</h3><ul><li>Assessment scope, authorization and environment assumptions.</li><li>Inventory of supplied and inspected artifacts.</li><li>Findings with severity rationale, evidence and limitations.</li><li>Recommended controls and prioritized remediation plan.</li><li>Human review and approval record.</li><li>Evidence integrity metadata and SHA-256 receipt where supported.</li><li>Implementation phases, integration dependencies and retest recommendations.</li></ul><p class="fine">The assessment is scoped to authorized systems and supplied evidence. It is not a penetration test, certification, guarantee of compliance or proof of complete security unless separately defined, authorized, implemented and validated as part of an engagement.</p></div></div></section></div></details>
 
+
+<section class="dark" id="cli-quickstart">
+  <div class="wrap">
+    <div class="sectionHead">
+      <div class="kicker">DAEMON ACE CLI · V1.4.2</div>
+      <h2>Start with a local configuration review.</h2>
+      <p>Try the dependency-free Node.js CLI against a test repository. It reviews selected YAML, JSON and environment files, reports heuristic findings, writes a separate human-review copy and generates a SHA-256 receipt. It does not change source files or enforce production controls.</p>
+    </div>
+    <div class="stack">
+      <div class="stackPanel">
+        <div class="kicker">10-SECOND QUICK START</div>
+        <h3>Run it locally</h3>
+        <p>Clone or download the CLI folder from the repository, then run the command from your project root:</p>
+        <div style="margin:15px 0;padding:15px;border:1px solid #34536e;border-radius:9px;background:#050c16;color:#8fe9ed;font:12px/1.8 ui-monospace,monospace;overflow-wrap:anywhere">
+          node daemon-ace-cli/daemon-ace.js scan ./k8s/
+        </div>
+        <button class="btn primary" type="button" id="aceCopyCli">Copy CLI command</button>
+        <p class="fine">Requires Node.js 18 or newer. No third-party npm dependencies. Findings return a non-zero exit code so CI can flag the pull request.</p>
+      </div>
+      <div class="stackPanel">
+        <div class="kicker">GITHUB ACTION · PULL REQUEST REVIEW</div>
+        <h3>Connect a review check</h3>
+        <p>The repository includes a workflow at <code>.github/workflows/daemon-ace.yml</code>. It runs the local heuristic review for pull requests and uploads the receipt as a workflow artifact.</p>
+        <p class="fine">The workflow is a review signal—not a Kubernetes admission webhook, network egress control or automatic deployment block. Review findings and generated proposals before use.</p>
+        <a class="btn secondary" href="https://github.com/lebarionellison/daemon-engineering-solutions/tree/main/daemon-ace-cli" target="_blank" rel="noopener noreferrer">View CLI source ↗</a>
+      </div>
+    </div>
+    <div class="stackPanel" style="margin-top:16px">
+      <div class="kicker">CUSTOMER-DEFINED RISK ESTIMATE</div>
+      <h3>Compare an assumed incident exposure with subscription cost.</h3>
+      <p>Enter your own estimated annual incident probability and impact. This is a planning calculation only; it does not predict incidents or claim DAEMON ACE will prevent them.</p>
+      <div class="grid3" style="margin-top:16px">
+        <label style="font-size:11px;color:#c8d5e5">Estimated incident probability per year (%)<input id="aceRiskProbability" type="number" min="0" max="100" step="0.1" placeholder="e.g. 10" style="display:block;width:100%;margin-top:7px;padding:11px;border-radius:7px;background:#07111e;color:#fff;border:1px solid #3b5672"></label>
+        <label style="font-size:11px;color:#c8d5e5">Estimated impact per incident (USD)<input id="aceRiskImpact" type="number" min="0" step="100" placeholder="e.g. 25000" style="display:block;width:100%;margin-top:7px;padding:11px;border-radius:7px;background:#07111e;color:#fff;border:1px solid #3b5672"></label>
+        <label style="font-size:11px;color:#c8d5e5">Illustrative plan price<select id="aceRiskPlan" style="display:block;width:100%;margin-top:7px;padding:11px;border-radius:7px;background:#07111e;color:#fff;border:1px solid #3b5672"><option value="29">Developer · $29/month</option><option value="149">Professional · $149/month</option></select></label>
+      </div>
+      <div id="aceRiskResult" aria-live="polite" style="margin-top:16px;padding:14px;border:1px solid #34536e;border-radius:9px;background:#07111e;color:#c9d9e8;font-size:12px">Enter your assumptions to calculate an illustrative annual exposure and compare it with the selected plan's annualized list price.</div>
+      <p class="fine">Expected exposure = probability × impact. This is not a forecast, savings estimate, ROI guarantee, insurance valuation or statement of product efficacy. Pricing shown is proposed introductory pricing and subject to the terms displayed in the pricing section.</p>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="contact"><div class="wrap"><div class="ctaBox"><div><div class="kicker">DAEMON ACE · PARTNER & ENTERPRISE INQUIRIES</div><h2>Secure what AI builds.<br>Govern what ships.</h2><p>Discuss an AI SOC partnership, MSSP/MDR service extension, enterprise pilot, university research deployment or AI infrastructure security assessment. We can define the environment, review scope, integration boundaries and measurable acceptance criteria together.</p><p class="fine">For hands-on technology support and consumer services, visit DAEMON FIELD &amp; TECH.</p></div><div class="ctaButtons"><button type="button" class="btn primary" data-contact-open data-topic="DAEMON ACE Partnership or Pilot">Contact DAEMON ACE</a><a class="btn secondary" href="/field-tech">DAEMON FIELD &amp; TECH</a><a class="btn secondary" href="/">Daemon Engineering Solutions Home</a></div></div><p class="fine">Daemon Engineering Solutions · AI Security Engineering &amp; Governance · Global enterprise and partner engagement.</p></div></section>
 <section class="daemon-explore" aria-label="Explore Daemon products and services">
 <div class="daemon-explore-head"><div><div class="daemon-explore-kicker">Explore Daemon</div><h2>Find the product or service you need.</h2><p class="daemon-explore-sub">Slide through our platforms, engineering capabilities and support destinations.</p></div><div class="daemon-explore-controls"><button class="daemon-explore-arrow" type="button" data-explore-prev aria-label="Previous destinations">‹</button><button class="daemon-explore-arrow" type="button" data-explore-next aria-label="Next destinations">›</button></div></div>
@@ -296,4 +338,31 @@ $("aceExport").addEventListener("click",()=>{if(!receipt)return;const blob=new B
 <script id="ace-contact-modal-script">
 (()=>{const modal=document.getElementById('aceContactModal'),form=document.getElementById('aceContactForm'),status=document.getElementById('aceContactStatus'),submit=document.getElementById('aceContactSubmit'),type=document.getElementById('aceContactType');if(!modal||!form)return;let prior=null;function open(topic){prior=document.activeElement;const map={'DAEMON ACE Developer Plan':'Developer Plan','DAEMON ACE Professional Plan':'Professional Plan','DAEMON ACE Enterprise Discussion':'Enterprise Pricing','DAEMON ACE 14-Day Diagnostic Inquiry':'14-Day Diagnostic Pilot','DAEMON ACE Partnership or Pilot':'Partnership / University Research'};type.value=map[topic]||'General Inquiry';modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';form.querySelector('input[name=name]').focus()}function close(){modal.setAttribute('aria-hidden','true');document.body.style.overflow='';prior?.focus()}document.querySelectorAll('[data-contact-open]').forEach(el=>el.addEventListener('click',()=>open(el.dataset.topic||'')));modal.querySelectorAll('[data-contact-close]').forEach(el=>el.addEventListener('click',close));modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.getAttribute('aria-hidden')==='false')close()});form.addEventListener('submit',async e=>{e.preventDefault();status.textContent='Submitting…';submit.disabled=true;const data=Object.fromEntries(new FormData(form).entries());try{const response=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok||!result.ok)throw new Error(result.error||'The inquiry could not be submitted. Please try again.');form.reset();status.textContent='Inquiry received. Thank you — we will follow up using the email address provided.';submit.textContent='SUBMITTED ✓'}catch(err){status.textContent=err.message||'Submission failed. Please try again later.'}finally{submit.disabled=false}})})();
 </script>
+
+<script>
+(()=> {
+  const copy=document.getElementById('aceCopyCli');
+  if(copy) copy.addEventListener('click', async()=>{
+    const command='node daemon-ace-cli/daemon-ace.js scan ./k8s/';
+    try { await navigator.clipboard.writeText(command); copy.textContent='Copied'; }
+    catch { copy.textContent='Copy unavailable'; }
+  });
+  const probability=document.getElementById('aceRiskProbability');
+  const impact=document.getElementById('aceRiskImpact');
+  const plan=document.getElementById('aceRiskPlan');
+  const result=document.getElementById('aceRiskResult');
+  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+  function calculate(){
+    const p=Number(probability.value), i=Number(impact.value), monthly=Number(plan.value);
+    if(probability.value===''||impact.value===''||!Number.isFinite(p)||!Number.isFinite(i)||p<0||p>100||i<0){
+      result.textContent='Enter a probability from 0 to 100 and a non-negative incident impact to see the illustrative comparison.';
+      return;
+    }
+    const exposure=(p/100)*i, annualPrice=monthly*12;
+    result.textContent='Illustrative expected annual exposure: '+money(exposure)+'. Selected plan annualized price: '+money(annualPrice)+'. Difference: '+money(exposure-annualPrice)+'. This comparison assumes no risk reduction from DAEMON ACE and is not an ROI or avoided-loss claim.';
+  }
+  [probability,impact,plan].forEach(el=>el&&el.addEventListener('input',calculate));
+})();
+</script>
+
 </body></html>
