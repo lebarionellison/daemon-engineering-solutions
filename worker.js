@@ -241,7 +241,7 @@ async function generateProposal(request, env) {
   if (/allowprivilegeescalation:\s*true/i.test(proposed)) add("PRIVILEGE_ESCALATION", "Privilege escalation is enabled", "Disable privilege escalation where compatible.");
   if (/hostpath:/i.test(proposed)) add("HOST_PATH", "HostPath volume detected", "Review host filesystem exposure and mount scope.");
   if (/0\.0\.0\.0\/0/.test(proposed)) add("OPEN_INGRESS", "Broad 0.0.0.0/0 network rule detected", "Restrict ingress to approved source ranges.");
-  if (/image:\s*[^\r\n]+:latest\b/i.test(proposed)) add("MUTABLE_IMAGE_TAG", "Mutable image tag detected", "Pin an immutable image digest and verify provenance.");
+  if (/image:\s*[^\r\n]+:latest\b/.test(lower)) add("MUTABLE_IMAGE_TAG", "Mutable image tag detected", "Pin an immutable image digest and verify provenance.");
   if (!/resources:/i.test(proposed) && /kind:\s*(deployment|pod|statefulset)/i.test(proposed)) add("MISSING_RESOURCES", "Workload resource settings not detected", "Define workload CPU and memory requests and limits.");
   const id = crypto.randomUUID();
   const receipt = {
@@ -290,8 +290,7 @@ async function generateProposal(request, env) {
 // DAEMON AEGIS: shared governance and compliance evidence layer.
 // Framework references are high-level evidence pointers, not compliance determinations.
 function evaluateAegisCompliance(manifest, findings, manifestSha256, profile = "none") {
-  const modelMatch = manifest.match(/(?:^|
-)\s*(?:model|image|base_model)\s*:\s*['"]?([^\s'"]+)['"]?/i);
+  const modelMatch = manifest.match(/(?:^|\n)\s*(?:model|image|base_model)\s*:\s*['"]?([^\s'"]+)['"]?/i);
   const rosMatch = manifest.match(/ros_distro\s*:\s*['"]?([^\s'"]+)['"]?/i);
   const secretPatterns = [
     {code:"INLINE_CREDENTIAL",label:"Possible inline credential or API token",re:/(?:api[_-]?key|access[_-]?token|client[_-]?secret|password|private[_-]?key)\s*[:=]\s*['"]?[^\s'"]{8,}/ig},
@@ -303,15 +302,13 @@ function evaluateAegisCompliance(manifest, findings, manifestSha256, profile = "
     p.re.lastIndex = 0;
     let match;
     while ((match = p.re.exec(manifest)) && dataFindings.length < 30) {
-      const line = manifest.slice(0, match.index).split("
-").length;
+      const line = manifest.slice(0, match.index).split("\n").length;
       dataFindings.push({code:p.code,label:p.label,line,action:"Review source data; replace exposed secrets, rotate credentials where appropriate, and apply approved redaction before ingestion or logging."});
       if (match[0].length === 0) p.re.lastIndex++;
     }
   }
   const promptOrPolicyDeclared = /system_prompt|guardrail|safety_policy|policy|prompt_template/i.test(manifest);
-  const mutableArtifact = /(?:image|model|base_model)\s*:\s*[^
-]*:latest\b/i.test(manifest);
+  const mutableArtifact = /(?:image|model|base_model)\s*:\s*[^\r\n]*:latest\b/i.test(manifest);
   const profileDefinitions = {
     "none": {label:"No profile selected",controls:[]},
     "nist-ai-rmf": {label:"NIST AI RMF",controls:["system_purpose_and_risk_context","measured_model_evaluation","human_oversight_and_escalation","monitoring_and_incident_process","documented_ownership_and_governance"]},
