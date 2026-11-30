@@ -1,0 +1,14 @@
+{
+  "name": "daemon-ace",
+  "version": "1.4.2",
+  "description": "Dependency-free local heuristic review CLI for Kubernetes, AI security and DevSecOps configuration files.",
+  "bin": {
+    "daemon-ace": "./daemon-ace.js"
+  },
+  "keywords": ["kubernetes", "ai-security", "devsecops", "yaml", "zero-trust"],
+  "author": "Lebarion J. Ellison",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
