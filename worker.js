@@ -10,7 +10,7 @@ export default {
     if ((path === "/daemon-ace" || path === "/daemon-ace/") && request.method === "GET") {
       return env.ASSETS.fetch(new Request(new URL("/daemon-ace.html", request.url), request));
     }
-    if ((path === "/field-tech" || path === "/field-tech/") && request.method === "GET") {
+    if ((path === "/research-university" || path === "/research-university/") && request.method === "GET") {\n      return env.ASSETS.fetch(new Request(new URL("/research-university.html", request.url), request));\n    }\n    if ((path === "/field-tech" || path === "/field-tech/") && request.method === "GET") {
       return env.ASSETS.fetch(new Request(new URL("/field-tech.html", request.url), request));
     }
     if ((path === "/daemon-care" || path === "/daemon-care/" || path === "/daemon-care.html") && request.method === "GET") {
