@@ -4,6 +4,27 @@ Company website and DAEMON ACE flagship platform.
 
 **Parent company:** Daemon Engineering Solutions  
 **Flagship product:** DAEMON ACE  
+
+## DAEMON ACE commercialization focus (December 2026)
+
+DAEMON ACE's primary market is **autonomous-vehicle AI development and engineering assurance**, with robotics and industrial autonomy as adjacent markets. The product direction is a platform around a customer's existing autonomy stack—not a claim that DAEMON ACE independently trains a complete self-driving model, controls a vehicle, or certifies autonomous-system safety.
+
+The platform architecture is organized around five planned capabilities:
+
+1. **Architect** — map model artifacts, datasets, dependencies, compute and release pipelines.
+2. **Simulator** — organize scenario-based simulation and regression evidence through customer-selected tools.
+3. **Intelligence** — structure model metadata, evaluation results, lineage and known limitations.
+4. **Guardian** — review infrastructure, access, supply-chain and release-policy risks.
+5. **Deployment** — prepare container, ROS 2 and edge-runtime packaging, release evidence and rollback requirements.
+
+Current demonstrable capabilities remain narrower: limited configuration-pattern review, preflight reporting, local CLI workflows and integrity-hash generation. Simulator orchestration, model evaluation, vehicle integration, live hardware connectivity and automated deployment are roadmap items unless separately implemented and verified.
+
+### First revenue offer
+
+The first commercial offer is a **$500 Autonomous AI Readiness Assessment** for one agreed autonomous-vehicle AI development environment, using customer-authorized, customer-provided artifacts. A **$1,000 Autonomy Engineering Assessment** covers a broader agreed scope. These are manually delivered engineering services—not automated subscriptions or active online checkout. The assessment does not include physical vehicle testing, live vehicle control, model training, simulator execution, functional-safety certification or regulatory approval.
+
+The near-term objective is to secure the first $1,000 in gross revenue before investing in a larger platform build. Build priorities should be driven by paid customer requirements and delivery evidence, not speculative feature expansion.
+
 **GitHub owner:** `lebarionellison`  
 **Canonical GitHub repository:** `lebarionellison/daemon-engineering-solutions`  
 **Default branch:** `main`  
