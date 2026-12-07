@@ -375,6 +375,56 @@ footer .brand{color:white}.brandSub{color:#b7c9df}
 @media(max-width:800px){.nav{align-items:center;flex-direction:row;flex-wrap:wrap;padding:12px 0}.navlinks{gap:10px}.navlinks a:not(.btn){display:none}.heroGrid{grid-template-columns:1fr;padding:55px 0 40px}.quickCards{grid-template-columns:1fr}.trustInner{grid-template-columns:repeat(2,1fr)}.navDrop>summary{font-size:12px}.dropPanel{left:auto;right:0}}
 @media(max-width:520px){.wrap{width:calc(100% - 30px)}.hero h1{font-size:44px}.section{padding:38px 0}.proof b{font-size:15px}.trustItem .trustPrice{font-size:16px}.actions .btn{width:100%}}
 
+
+/* KOVA clarity + cyan interaction pass */
+:root{--cyan:#00c8f0;--blue:#0866f5;--ink:#07172c;--muted:#43566f}
+body{color:#07172c}
+.topbar{color:#e9faff}.topbar b{color:#62eaff}.topbar a{color:#8ceeff;font-weight:900}
+header{background:rgba(4,13,29,.98);border-bottom:1px solid #00c8f055}
+.navlinks{gap:17px}
+.navlinks .navDrop>summary{color:#f0f8ff;padding:12px 4px;transition:color .18s}
+.navlinks .navDrop>summary:hover,.navlinks .navDrop[open]>summary{color:#62eaff}
+.navDrop>summary:after{color:#00c8f0}
+.dropPanel{border:1px solid #00bde866;background:#071a31;box-shadow:0 22px 50px #00101f66;min-width:250px}
+.dropPanel a{color:#e6f6ff;border-radius:7px}
+.dropPanel a:hover{background:#063650;color:#67edff}
+.btnBlue{background:#0866f5;color:#fff;border:1px solid #39dfff;box-shadow:0 8px 24px #0866f544}
+.btnBlue:hover{background:#004fcf;color:#fff;box-shadow:0 0 0 3px #00c8f033,0 12px 28px #0866f544}
+.btnLine{color:#102742;border-color:#7b94b1;background:#fff}
+.btnLine:hover{color:#005fbd;border-color:#00bfe8;background:#eafaff}
+.hero .eyebrow,.sectionHead .eyebrow{color:#007eaa}
+h1 span{color:#007fc4}
+.location{color:#006b9c}
+.lead{color:#344b66}
+.proof span{color:#526780}
+.sectionHead h2,.card h3{color:#07172c}
+.sectionHead p,.card p,.showcaseCopy p{color:#43566f}
+.quickCard span{color:#43566f}
+.industryPills span{color:#102844;border-color:#b9d3e8}
+.card{background:#fff;color:#07172c;border-color:#c7d8e8}
+.conceptPreview{position:relative;min-height:222px;padding:18px 16px 15px;border-radius:9px 9px 0 0;overflow:hidden;color:#f5fbff;background:linear-gradient(140deg,#06172e,#0b3151)}
+.conceptPreview:after{content:"";position:absolute;right:-35px;top:-55px;width:155px;height:155px;border:1px solid #00d9ff66;border-radius:50%;box-shadow:0 0 0 18px #00c8f014,0 0 0 38px #00c8f00b}
+.conceptPreview.finance{background:linear-gradient(135deg,#071a34,#07507a)}
+.conceptPreview.clinic{background:linear-gradient(135deg,#08243a,#087c8a)}
+.conceptPreview.homebiz{background:linear-gradient(135deg,#101f39,#155b75)}
+.conceptFlag{display:inline-block;padding:5px 7px;border:1px solid #66eaff88;border-radius:3px;color:#8ff2ff;background:#03223a;font:900 8px ui-monospace,monospace;letter-spacing:.1em}
+.conceptBrand{position:relative;z-index:1;margin:17px 0 14px;color:#fff;font:900 11px ui-monospace,monospace;letter-spacing:.12em}
+.conceptBrand i{color:#66eaff;font-style:normal}
+.conceptPreview strong{position:relative;z-index:1;display:block;max-width:255px;color:#fff;font:850 22px/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.035em}
+.conceptPreview p{position:relative;z-index:1;max-width:260px;margin:8px 0;color:#e1f4ff;font-size:10px;line-height:1.45}
+.conceptCta{position:relative;z-index:1;display:inline-block;margin-top:4px;padding:7px 9px;border-radius:3px;background:#00c8f0;color:#03223a;font-size:9px;font-weight:900}
+.conceptTiles{position:relative;z-index:1;display:flex;gap:6px;margin-top:13px}
+.conceptTiles b{padding:6px 7px;border:1px solid #b7efff55;border-radius:3px;background:#041b32a8;color:#e8faff;font-size:8px}
+.conceptCopy{padding:15px 16px 17px}
+.conceptCopy h3{margin:0 0 6px;font-size:15px}
+.conceptCopy p{margin:0 0 10px;font-size:11px}
+.conceptCopy a{color:#006da7;font-size:11px;font-weight:900}
+.conceptCopy a:hover{color:#00a8d2}
+.conceptNote{margin:13px 0 0;color:#526780}
+.navDrop[open] .dropPanel{animation:dropIn .16s ease-out}
+@keyframes dropIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.navlinks{gap:9px}.navDrop>summary{color:#f0f8ff}.dropPanel{right:0;left:auto}}
+
 </style>
 </head>
 
@@ -401,6 +451,12 @@ footer .brand{color:white}.brandSub{color:#b7c9df}
 <div class="quickCards"><a class="quickCard" id="websites" href="#pricing"><div class="quickIcon">↗</div><div><b>Websites</b><span>Modern design that turns visits into inquiries.</span></div></a><a class="quickCard" id="apps" href="#pricing"><div class="quickIcon">⌘</div><div><b>Business apps</b><span>Quote tools, portals, dashboards and workflows.</span></div></a><a class="quickCard" id="ai" href="#contact"><div class="quickIcon">✳</div><div><b>AI receptionist</b><span>Answer questions, collect requests and route calls.</span></div></a></div>
 <div class="industryPills" id="industries"><strong>INDUSTRIES</strong><span>Fintech &amp; payments</span><span>Healthcare &amp; practices</span><span>Local businesses</span><span>Professional services</span></div>
 </div></section>
+<section class="section sectionLight" id="examples"><div class="wrap"><div class="sectionHead"><span class="eyebrow">A LOOK AT WHAT WE CAN CREATE</span><h2>Real-world ideas. Designed around your business.</h2><p>Explore three short concept previews. Each shows how a KOVA website can help customers take action.</p></div>
+<div class="grid3 conceptGrid">
+<article class="card conceptCard"><div class="conceptPreview finance"><span class="conceptFlag">CONCEPT PREVIEW</span><div class="conceptBrand">NORTHSTAR <i>FINANCIAL</i></div><strong>Make your next financial move with confidence.</strong><p>Explore services, compare options and request a consultation.</p><div class="conceptCta">Explore services&nbsp; →</div><div class="conceptTiles"><b>Personal finance</b><b>Business lending</b></div></div><div class="conceptCopy"><h3>Fintech &amp; financial firms</h3><p>Service pages, secure inquiry pathways and appointment requests.</p><a href="#contact" data-package="Custom Web Application">Build a financial website →</a></div></article>
+<article class="card conceptCard"><div class="conceptPreview clinic"><span class="conceptFlag">CONCEPT PREVIEW</span><div class="conceptBrand">HARBOR <i>HEALTH</i></div><strong>Care that fits your schedule.</strong><p>Find a service, request an appointment and get answers.</p><div class="conceptCta">Request an appointment&nbsp; →</div><div class="conceptTiles"><b>Our services</b><b>Patient resources</b></div></div><div class="conceptCopy"><h3>Clinics &amp; practices</h3><p>Service listings, appointment request flows and FAQ support.</p><a href="#contact" data-package="Starter Website">Build a practice website →</a></div></article>
+<article class="card conceptCard"><div class="conceptPreview homebiz"><span class="conceptFlag">CONCEPT PREVIEW</span><div class="conceptBrand">SUMMIT <i>HOME SERVICES</i></div><strong>Get your project moving.</strong><p>See services, estimate your project and request a callback.</p><div class="conceptCta">Get a free estimate&nbsp; →</div><div class="conceptTiles"><b>What we do</b><b>Request a quote</b></div></div><div class="conceptCopy"><h3>Local service businesses</h3><p>Quote calculators, service areas, lead forms and click-to-call.</p><a href="#contact" data-package="Website + Quote App">Build a service website →</a></div></article>
+</div><p class="fine conceptNote">These are illustrative design concepts, not live customer websites or client results.</p></div></section>
 <section class="section sectionBlue" id="work"><div class="wrap"><div class="sectionHead"><span class="eyebrow">BUILT AROUND YOUR CUSTOMER</span><h2>One clean experience. From first click to next step.</h2><p>We combine your website and the tools behind it, so customers know where to go and what to do.</p></div>
 <div class="grid3"><article class="card"><span class="num">01 · DISCOVER</span><h3>Find the right service</h3><p>Organized service pages and clear information help visitors quickly understand what you offer.</p></article><article class="card mint"><span class="num">02 · TAKE ACTION</span><h3>Request, book or calculate</h3><p>Interactive forms and custom tools make it easier to take the next step.</p></article><article class="card coral"><span class="num">03 · FOLLOW THROUGH</span><h3>Connect the workflow</h3><p>Route inquiries to your team and scope integrations that fit your operations.</p></article></div></div></section>
 <section class="section sectionLight" id="pricing"><div class="wrap"><div class="sectionHead"><span class="eyebrow">STRAIGHTFORWARD STARTING PRICES</span><h2>Pick your starting point.</h2><p>Clear packages. Final scope and deliverables are confirmed before work begins.</p></div>
