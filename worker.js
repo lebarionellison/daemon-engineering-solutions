@@ -58,6 +58,7 @@ export default {
     if (path === "/api/deployments" && request.method === "POST") {
       return json({ error: "Deployment adapters are not configured. No infrastructure change was executed.", deployment_enabled: false }, 501);
     }
+    if (path === "/api/inquire" && request.method === "POST") return handleKovaInquiry(request, env);
     if (path === "/api/leads" && request.method === "POST") return handleLead(request, env);
     if (path === "/api/admin/login" && request.method === "POST") return adminLogin(request, env);
     if (path === "/api/admin/session" && request.method === "GET") {
@@ -758,6 +759,38 @@ async function recordApproval(request, env) {
   await env.DB.prepare("INSERT INTO approvals (receipt_id, decision, note, actor, created_at) VALUES (?, ?, ?, 'dashboard-session', datetime('now'))").bind(id, decision, note).run();
   await env.DB.prepare("UPDATE receipts SET status = ?, updated_at = datetime('now') WHERE id = ?").bind(decision === "rejected" ? "rejected" : "approved_for_manual_review", id).run();
   return json({ ok: true, decision, deployment_executed: false, message: "Decision recorded. This endpoint does not deploy infrastructure." });
+}
+
+async function handleKovaInquiry(request, env) {
+  if (!sameOrigin(request)) return json({ error: "Origin not allowed." }, 403);
+  const body = await readJson(request);
+  if (!body) return json({ error: "Invalid request." }, 400);
+  if (String(body.website || "").trim()) return json({ ok: true, stored: false });
+
+  const phone = clean(body.phone || "", 40);
+  const details = clean(body.details || "", 2400);
+  const pain = [
+    "KOVA Web Design & Application Development inquiry",
+    "Preferred phone: " + (phone || "Not provided"),
+    "Project details: " + (details || "No additional details provided")
+  ].join("\n");
+  const mapped = {
+    name: body.name,
+    email: body.email,
+    company: body.business,
+    requestType: "KOVA: " + clean(body.packageChoice || "Website inquiry", 70),
+    pain,
+    website: body.website
+  };
+  const headers = new Headers({ "Content-Type": "application/json" });
+  const origin = request.headers.get("Origin");
+  if (origin) headers.set("Origin", origin);
+  const forwarded = new Request(request.url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(mapped)
+  });
+  return handleLead(forwarded, env);
 }
 
 async function handleLead(request, env) {
