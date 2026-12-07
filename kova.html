@@ -195,6 +195,34 @@ footer a:hover{color:white}
 @media(max-width:740px){.nav{align-items:flex-start;flex-direction:column;padding:12px 0}.navlinks{justify-content:flex-start}.navlinks a:not(.btn){display:none}.heroGrid,.splitFeature,.demoGrid,.assistantLayout,.careBand{grid-template-columns:1fr}.heroGrid{padding:58px 0 42px}.heroVisual{min-height:0}.grid3{grid-template-columns:1fr}.section{padding:58px 0}.trustInner{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}.grid4{grid-template-columns:1fr}.proof{gap:8px}.proof b{font-size:15px}.actions .btn{width:100%}.metricGrid{grid-template-columns:1fr}.formGrid{grid-template-columns:1fr}.field.full{grid-column:auto}.carePrice{font-size:30px}.hero h1{font-size:43px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.brand svg,.visualBrand svg{animation:none!important}}
+
+/* Expanded visual browser + mobile portfolio mockups */
+.mockupStage{position:relative;min-height:205px;padding:18px 18px 22px;background:linear-gradient(135deg,#07152c,#102b50);overflow:hidden}
+.browserMock{overflow:hidden;border:1px solid #6684a8;border-radius:8px;background:#f8fbff;box-shadow:0 12px 26px #02081766}
+.browserChrome{height:25px;display:flex;align-items:center;gap:5px;padding:0 9px;background:#071326;border-bottom:1px solid #294365}
+.browserChrome i{width:6px;height:6px;border-radius:50%;background:#fa7185}
+.browserChrome i:nth-child(2){background:#fbbf24}.browserChrome i:nth-child(3){background:#4ade80}
+.browserAddress{margin-left:9px;color:#9fb4ce;font:700 8px ui-monospace,monospace}
+.browserBody{min-height:130px;padding:16px;color:#13223a}
+.mockKicker{color:#0872d9;font:900 8px ui-monospace,monospace;letter-spacing:.1em}
+.mockTitle{max-width:260px;margin:8px 0 6px;font:900 clamp(17px,2vw,23px)/1.08 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.04em}
+.mockSub{max-width:260px;color:#52657d;font-size:9px;line-height:1.5}
+.mockAction{display:inline-block;margin-top:10px;padding:6px 9px;border-radius:3px;background:#0066ff;color:white;font-size:8px;font-weight:900}
+.mockMetric{display:inline-block;margin:7px 5px 0 0;padding:7px 9px;border:1px solid #d6e2f0;border-radius:4px;background:#fff;color:#1a2b44;font-size:8px;font-weight:800}
+.mockPhone{position:absolute;right:9px;bottom:5px;width:76px;padding:5px;border:2px solid #9bb1cb;border-radius:13px;background:#071326;box-shadow:0 10px 20px #0008;transform:rotate(5deg)}
+.phoneScreen{min-height:112px;padding:8px 5px;border-radius:8px;background:#f7faff;color:#13223a}
+.phonePill{height:5px;width:25px;margin-bottom:8px;border-radius:5px;background:#0066ff}
+.phoneLine{height:5px;margin:5px 0;border-radius:4px;background:#d6e1ef}
+.phoneLine.short{width:60%}.phoneButton{height:13px;margin-top:10px;border-radius:3px;background:#0066ff}
+.showcaseCopy .conceptFlag{display:inline-block;margin-bottom:8px;color:#0872d9;font:900 9px ui-monospace,monospace;letter-spacing:.08em}
+.founderBand{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:22px;padding:25px;border:1px solid #294365;border-radius:8px;background:radial-gradient(circle at 100% 0,#0066ff33,transparent 45%),#081633;color:white}
+.founderMark{display:grid;place-items:center;width:76px;height:76px;border:1px solid #4a6b92;border-radius:50%;background:#061126}
+.founderMark svg{width:48px;height:48px;animation:kovaSpin 8s linear infinite}
+.founderBand h3{margin:0 0 6px;font:850 21px "Plus Jakarta Sans",Inter,sans-serif}
+.founderBand p{max-width:760px;margin:0;color:#bdcce0;font-size:13px}
+@media(max-width:720px){.mockupStage{min-height:185px;padding:13px}.mockPhone{right:6px;width:66px}.browserBody{padding:13px}.founderBand{grid-template-columns:1fr}.founderMark{width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){.brand svg,.visualBrand svg,.founderMark svg{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -277,13 +305,38 @@ footer a:hover{color:white}
   </div>
 </section>
 
+
 <section class="section sectionLight" id="work">
   <div class="wrap">
-    <div class="sectionHead"><span class="eyebrow">Portfolio concepts &amp; selected engineering</span><h2>See how a website can become a working business tool.</h2><p>These are illustrative showcase concepts, not claims of completed customer engagements or verified client outcomes.</p></div>
+    <div class="sectionHead"><span class="eyebrow">Visual design showcase</span><h2>See the website and the application working together.</h2><p>Explore illustrative interface concepts for three business types. These are design demonstrations, not customer projects or verified business results.</p></div>
     <div class="grid3">
-      <article class="card showcaseCard"><div class="showcaseArt"><small>WEB + QUOTE APP · CONCEPT</small><strong>SAVANNAH RIVER ROOFING</strong></div><div class="showcaseCopy"><h3>Contractor website + quote calculator</h3><p>A service website paired with an interactive project-area estimator and a structured estimate request.</p><span>DESIGN · ESTIMATE LOGIC · LEAD CAPTURE</span></div></article>
-      <article class="card showcaseCard"><div class="showcaseArt coralArt"><small>WEB + AI BOOKING · CONCEPT</small><strong>AUGUSTA PREMIER DENTAL</strong></div><div class="showcaseCopy"><h3>Clinic website + receptionist flow</h3><p>A patient-facing site concept with service FAQs, appointment requests, and a human handoff path.</p><span>INFORMATION · BOOKING · CALLBACKS</span></div></article>
-      <article class="card showcaseCard"><div class="showcaseArt"><small>WEB + CLIENT PORTAL · CONCEPT</small><strong>CSRA WEALTH &amp; TAX</strong></div><div class="showcaseCopy"><h3>Financial site + client intake</h3><p>An executive web presence paired with an inquiry and onboarding experience for advisory consultations.</p><span>BRAND · INTAKE · CLIENT WORKFLOWS</span></div></article>
+      <article class="card showcaseCard">
+        <div class="mockupStage">
+          <div class="browserMock"><div class="browserChrome"><i></i><i></i><i></i><span class="browserAddress">HOME SERVICES · CONCEPT</span></div>
+            <div class="browserBody"><div class="mockKicker">LOCAL SERVICE WEBSITE</div><div class="mockTitle">Your next project starts here.</div><div class="mockSub">Clear services, fast quote requests, and a mobile-first customer journey.</div><span class="mockAction">BUILD MY ESTIMATE →</span><div><span class="mockMetric">Project estimator</span><span class="mockMetric">24/7 inquiry</span></div></div>
+          </div>
+          <div class="mockPhone"><div class="phoneScreen"><div class="phonePill"></div><div class="phoneLine"></div><div class="phoneLine short"></div><div class="phoneLine"></div><div class="phoneButton"></div></div></div>
+        </div>
+        <div class="showcaseCopy"><span class="conceptFlag">CONCEPT 01 · HOME SERVICES</span><h3>Website + instant quote app</h3><p>A contractor-style site concept with a project estimator, service details, and structured quote requests.</p><span>DESIGN · CALCULATOR · LEAD CAPTURE</span></div>
+      </article>
+      <article class="card showcaseCard">
+        <div class="mockupStage">
+          <div class="browserMock"><div class="browserChrome"><i></i><i></i><i></i><span class="browserAddress">HEALTH &amp; WELLNESS · CONCEPT</span></div>
+            <div class="browserBody"><div class="mockKicker">PRACTICE WEBSITE</div><div class="mockTitle">Care that fits your schedule.</div><div class="mockSub">Service information, common questions, and a simple appointment-request flow.</div><span class="mockAction">REQUEST A VISIT →</span><div><span class="mockMetric">Service FAQs</span><span class="mockMetric">Booking request</span></div></div>
+          </div>
+          <div class="mockPhone"><div class="phoneScreen"><div class="phonePill" style="background:#f43f5e"></div><div class="phoneLine"></div><div class="phoneLine short"></div><div class="phoneLine"></div><div class="phoneButton" style="background:#f43f5e"></div></div></div>
+        </div>
+        <div class="showcaseCopy"><span class="conceptFlag">CONCEPT 02 · CLINICS &amp; PRACTICES</span><h3>Website + receptionist workflow</h3><p>A practice website concept with FAQs, appointment requests, callback capture, and a clear staff handoff.</p><span>INFORMATION · BOOKING · CALLBACKS</span></div>
+      </article>
+      <article class="card showcaseCard">
+        <div class="mockupStage">
+          <div class="browserMock"><div class="browserChrome"><i></i><i></i><i></i><span class="browserAddress">FINANCIAL SERVICES · CONCEPT</span></div>
+            <div class="browserBody"><div class="mockKicker">FINTECH &amp; ADVISORY</div><div class="mockTitle">A clearer client onboarding path.</div><div class="mockSub">Professional service pages, guided intake, and a secure-workflow planning concept.</div><span class="mockAction">START AN INQUIRY →</span><div><span class="mockMetric">Guided intake</span><span class="mockMetric">Client portal</span></div></div>
+          </div>
+          <div class="mockPhone"><div class="phoneScreen"><div class="phonePill"></div><div class="phoneLine"></div><div class="phoneLine short"></div><div class="phoneLine"></div><div class="phoneButton"></div></div></div>
+        </div>
+        <div class="showcaseCopy"><span class="conceptFlag">CONCEPT 03 · FINANCIAL FIRMS</span><h3>Fintech site + client portal</h3><p>A financial-services concept focused on trust, guided inquiry, onboarding, and scoped application workflows.</p><span>BRAND · INTAKE · CLIENT WORKFLOWS</span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -385,6 +438,15 @@ footer a:hover{color:white}
   </div>
 </section>
 
+
+<section class="section sectionDark" id="founder">
+  <div class="wrap">
+    <div class="founderBand">
+      <div class="founderMark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M10 30V10H30M10 70V90H30" stroke="#0066FF" stroke-width="5"/><path d="M70 10H90V30M70 90H90V70" stroke="#F43F5E" stroke-width="5"/><polygon points="24,18 39,18 39,82 24,82" fill="#2563EB"/><polygon points="39,47 64,18 81,18 52,50" fill="#38BDF8"/><polygon points="44,45 55,45 81,82 63,82" fill="#0066FF"/></svg></div>
+      <div><span class="eyebrow">Founder-led · Daemon Engineering Solutions</span><h3>Built with an engineer’s mindset.</h3><p>KOVA is led by Lebarion J. Ellison, Principal Architect at Daemon Engineering Solutions. The studio combines visual web design with practical application engineering—so your website can do more than look polished: it can help customers get answers, request services, and move through your business workflow.</p></div>
+    </div>
+  </div>
+</section>
 <section class="section sectionLight faq" id="faq">
   <div class="wrap">
     <div class="sectionHead"><span class="eyebrow">Frequently asked questions</span><h2>Before we start.</h2></div>
