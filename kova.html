@@ -29,12 +29,20 @@ button,a{-webkit-tap-highlight-color:transparent}
 header{position:sticky;top:0;z-index:50;background:rgba(4,11,26,.96);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px)}
 .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:12px;color:white;min-width:250px}
-.brand svg{width:44px;height:44px;flex:none}
+.brand svg{width:44px;height:44px;flex:none;transform-origin:50% 50%;animation:kovaSpin 9s linear infinite;filter:drop-shadow(0 0 10px #168cff55)}
+@keyframes kovaSpin{to{transform:rotate(360deg)}}
+.brand:hover svg{animation-duration:2s}
 .brandName{display:block;font:900 24px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.1em}
 .brandSub{display:block;margin-top:6px;color:#c4d0df;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .navlinks{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
 .navlinks a{color:#c6d2e2;font-size:12px;font-weight:700}
 .navlinks a:hover{color:white}
+.jumpBar{border-top:1px solid #ffffff12;background:#061226;overflow-x:auto;scrollbar-width:none}
+.jumpBar::-webkit-scrollbar{display:none}
+.jumpInner{display:flex;align-items:center;gap:8px;min-height:39px;white-space:nowrap}
+.jumpInner a{padding:7px 12px;border:1px solid #294365;border-radius:3px;color:#c4d4e7;font:800 10px ui-monospace,monospace;letter-spacing:.04em}
+.jumpInner a:hover{border-color:var(--cyan);color:white;background:#0d2343}
+.jumpInner a:last-child{margin-left:auto;border-color:#0066ff88;color:#8fc9ff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 18px;border:1px solid transparent;border-radius:4px;font-size:12px;font-weight:850;letter-spacing:.015em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btnBlue{background:var(--blue);color:white;box-shadow:0 8px 25px #0066ff33}
@@ -43,7 +51,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(4,11,26,.96);border-bott
 .btnLine:hover{border-color:var(--cyan);color:white}
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 36%,#0066ff55 0,transparent 37%),radial-gradient(circle at 10% 90%,#0b3a6d55 0,transparent 36%),linear-gradient(115deg,#040b1a 0%,#081633 58%,#0b2142 100%);color:white}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(to right,#ffffff24 1px,transparent 1px),linear-gradient(to bottom,#ffffff24 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 92%)}
-.heroGrid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:56px;padding:78px 0 58px}
+.heroGrid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:42px;padding:54px 0 42px}
 .eyebrow{display:block;margin-bottom:14px;color:var(--mint);font:900 10px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase}
 h1,h2,h3,p{margin-top:0}
 h1{max-width:760px;margin-bottom:18px;font:900 clamp(43px,5.6vw,69px)/1.02 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.055em}
@@ -55,11 +63,13 @@ h1 span{color:var(--cyan)}
 .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:21px;border-top:1px solid #ffffff24}
 .proof b{display:block;color:white;font:850 18px "Plus Jakarta Sans",Inter,sans-serif}
 .proof span{display:block;color:#aabbd0;font-size:10px}
-.heroVisual{position:relative;min-height:430px;padding:22px;border:1px solid #ffffff2c;border-radius:10px;background:linear-gradient(145deg,#10284b,#061126 75%);box-shadow:0 24px 70px #0008}
+.heroVisual{position:relative;min-height:0;padding:18px;border:1px solid #ffffff2c;border-radius:10px;background:linear-gradient(145deg,#10284b,#061126 75%);box-shadow:0 24px 70px #0008}
 .heroVisual:before,.heroVisual:after{content:"";position:absolute;width:25px;height:25px}
 .heroVisual:before{bottom:-7px;left:-7px;border-bottom:4px solid var(--blue);border-left:4px solid var(--blue)}
 .heroVisual:after{top:-7px;right:-7px;border-top:4px solid var(--coral);border-right:4px solid var(--coral)}
-.visualTop{display:flex;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid #294365;color:var(--cyan);font:800 10px ui-monospace,monospace}
+.visualTop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid #294365;color:var(--cyan);font:800 10px ui-monospace,monospace}
+.visualBrand{display:inline-flex;align-items:center;gap:9px}
+.visualBrand svg{width:25px;height:25px;flex:none;animation:kovaSpin 7s linear infinite;filter:drop-shadow(0 0 8px #168cff77)}
 .previewWindow{display:grid;gap:12px;margin-top:17px}
 .previewRow{padding:14px 15px;border:1px solid #294365;border-radius:5px;background:#050e1f}
 .previewRow small{display:block;color:var(--mint);font:800 9px ui-monospace,monospace;letter-spacing:.1em}
@@ -68,15 +78,17 @@ h1 span{color:var(--cyan)}
 .visualBottom{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#aec0d5;font:800 9px ui-monospace,monospace}
 .liveDot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 11px #4ade80}
 .trustStrip{background:#081633;color:white;border-top:1px solid #203a61;border-bottom:1px solid #203a61}
-.trustInner{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:19px 0}
+.trustInner{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:13px 0}
 .trustItem{padding-left:13px;border-left:2px solid var(--cyan)}
+.trustItem a{display:block;margin-top:3px;color:#8bc9ff;font-size:10px;font-weight:850}
+.trustItem .trustPrice{display:block;color:#fff;font:900 18px ui-monospace,monospace}
 .trustItem b{display:block;color:white;font:800 13px "Plus Jakarta Sans",Inter,sans-serif}
 .trustItem span{color:#9eb1c9;font-size:10px}
-.section{padding:78px 0}
+.section{padding:54px 0}
 .sectionLight{background:white}
 .sectionDark{background:#071326;color:white}
 .sectionBlue{background:#eaf2ff}
-.sectionHead{max-width:780px;margin-bottom:32px}
+.sectionHead{max-width:780px;margin-bottom:22px}
 .sectionHead .eyebrow{color:#0872d9}
 .sectionDark .sectionHead .eyebrow{color:var(--mint)}
 .sectionHead h2{margin:0 0 12px;font:850 clamp(29px,4vw,44px)/1.12 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.04em}
@@ -85,7 +97,7 @@ h1 span{color:var(--cyan)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{padding:24px;border:1px solid #d8e2ee;border-top:3px solid var(--blue);border-radius:6px;background:#fff;box-shadow:0 10px 30px #10294a0a}
+.card{padding:20px;border:1px solid #d8e2ee;border-top:3px solid var(--blue);border-radius:6px;background:#fff;box-shadow:0 10px 30px #10294a0a}
 .card.mint{border-top-color:var(--mint)}
 .card.coral{border-top-color:var(--coral)}
 .card.dark{background:#0b1c36;border-color:#294365;color:white}
@@ -155,7 +167,7 @@ textarea{min-height:110px;resize:vertical}
 .careBand p{margin:0;color:#b5c6da;font-size:12px}
 .carePrice{color:var(--mint);font:900 34px ui-monospace,monospace}
 .carePrice small{display:block;color:#a9bdd3;font:700 10px Inter,sans-serif}
-.packages .card{display:flex;flex-direction:column;min-height:420px}
+.packages .card{display:flex;flex-direction:column;min-height:350px}
 .popular{outline:2px solid var(--blue);outline-offset:1px}
 .popularBadge{align-self:flex-start;margin-bottom:12px;padding:5px 8px;border-radius:3px;background:#e6f1ff;color:#0759a5;font:900 9px ui-monospace,monospace;letter-spacing:.08em}
 .price{margin:12px 0 1px;color:#075ec7;font:900 32px ui-monospace,monospace}
@@ -182,7 +194,7 @@ footer a:hover{color:white}
 @media(max-width:960px){.navlinks{gap:12px}.heroGrid{gap:25px}.grid4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:740px){.nav{align-items:flex-start;flex-direction:column;padding:12px 0}.navlinks{justify-content:flex-start}.navlinks a:not(.btn){display:none}.heroGrid,.splitFeature,.demoGrid,.assistantLayout,.careBand{grid-template-columns:1fr}.heroGrid{padding:58px 0 42px}.heroVisual{min-height:0}.grid3{grid-template-columns:1fr}.section{padding:58px 0}.trustInner{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}.grid4{grid-template-columns:1fr}.proof{gap:8px}.proof b{font-size:15px}.actions .btn{width:100%}.metricGrid{grid-template-columns:1fr}.formGrid{grid-template-columns:1fr}.field.full{grid-column:auto}.carePrice{font-size:30px}.hero h1{font-size:43px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.brand svg,.visualBrand svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -202,6 +214,7 @@ footer a:hover{color:white}
       <a class="btn btnBlue" href="#quote">Free Homepage Preview ›</a>
     </div>
   </nav>
+  <div class="jumpBar" aria-label="Quick page navigation"><div class="wrap jumpInner"><a href="#services">SERVICES</a><a href="#industries">WHO WE HELP</a><a href="#work">EXAMPLES</a><a href="#playground">LIVE DEMOS</a><a href="#growth-care">CARE PLAN</a><a href="#pricing">PRICING</a><a href="#faq">FAQ</a><a href="#quote">START A PROJECT ↗</a></div></div>
 </header>
 
 <main>
@@ -220,7 +233,7 @@ footer a:hover{color:white}
       </div>
     </div>
     <div class="heroVisual" aria-label="KOVA digital product preview">
-      <div class="visualTop"><span>KOVA / DIGITAL DELIVERY</span><span>FEATURE PREVIEW</span></div>
+      <div class="visualTop"><span class="visualBrand"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M10 30V10H30M10 70V90H30" stroke="#0066FF" stroke-width="5"/><path d="M70 10H90V30M70 90H90V70" stroke="#F43F5E" stroke-width="5"/><polygon points="24,18 39,18 39,82 24,82" fill="#2563EB"/><polygon points="39,47 64,18 81,18 52,50" fill="#38BDF8"/><polygon points="44,45 55,45 81,82 63,82" fill="#0066FF"/></svg>KOVA / DIGITAL DELIVERY</span><span>FEATURE PREVIEW</span></div>
       <div class="previewWindow">
         <div class="previewRow"><small>01 · WEB DESIGN</small><strong>Brand and conversion experience</strong><span>Responsive pages · service structure · local search foundations</span></div>
         <div class="previewRow"><small>02 · APPLICATION DEVELOPMENT</small><strong>Interactive business workflows</strong><span>Quote engines · portals · booking · custom logic</span></div>
@@ -233,7 +246,7 @@ footer a:hover{color:white}
 </section>
 
 <div class="trustStrip"><div class="wrap trustInner">
-  <div class="trustItem"><b>WEB DESIGN</b><span>Brand authority and conversion</span></div><div class="trustItem"><b>APPLICATIONS</b><span>Tools that move work forward</span></div><div class="trustItem"><b>AI INTEGRATION</b><span>Answers, scheduling, call routing</span></div><div class="trustItem"><b>ONGOING CARE</b><span>Maintenance and page growth</span></div>
+  <div class="trustItem"><b>STARTER WEBSITE</b><span class="trustPrice">$1,200</span><a href="#pricing">See what's included ↗</a></div><div class="trustItem"><b>WEBSITE + QUOTE APP</b><span class="trustPrice">$2,200</span><a href="#pricing">Compare packages ↗</a></div><div class="trustItem"><b>CUSTOM APPLICATION</b><span class="trustPrice">$3,500+</span><a href="#pricing">Explore app builds ↗</a></div><div class="trustItem"><b>GROWTH &amp; CARE</b><span class="trustPrice">$129 / mo</span><a href="#growth-care">First 30 days included ↗</a></div>
 </div></div>
 
 <section class="section sectionLight" id="services">
