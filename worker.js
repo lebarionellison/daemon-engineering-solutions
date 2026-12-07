@@ -7,6 +7,9 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    if ((path === "/kova" || path === "/kova/") && request.method === "GET") {
+      return env.ASSETS.fetch(new Request(new URL("/kova.html", request.url), request));
+    }
     if ((path === "/daemon-ace" || path === "/daemon-ace/") && request.method === "GET") {
       return env.ASSETS.fetch(new Request(new URL("/daemon-ace.html", request.url), request));
     }
