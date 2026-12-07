@@ -1,472 +1,505 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#040B1A">
-  <meta name="description" content="KOVA Web Design & Application Development builds high-converting websites, custom business applications, quote calculators, AI receptionist integrations, booking workflows, and client portals for fintech startups and small businesses in Augusta, Waynesboro, the CSRA, and remote markets.">
-  <meta name="author" content="Daemon Engineering Solutions">
-  <title>KOVA Web Design &amp; Application Development | Augusta, Waynesboro &amp; Remote</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23040B1A'/%3E%3Cpath d='M10 30V10H30M10 70V90H30' stroke='%230066FF' stroke-width='5' fill='none'/%3E%3Cpath d='M70 10H90V30M70 90H90V70' stroke='%23F43F5E' stroke-width='5' fill='none'/%3E%3Cpolygon points='24,18 39,18 39,82 24,82' fill='%232563EB'/%3E%3Cpolygon points='39,47 64,18 81,18 52,50' fill='%2338BDF8'/%3E%3Cpolygon points='44,45 55,45 81,82 63,82' fill='%230066FF'/%3E%3C/svg%3E">
-  <style>
-    :root{color-scheme:dark;--bg:#040B1A;--navy:#081633;--panel:#0C1E42;--line:#20385b;--text:#F8FAFC;--muted:#a7b5ca;--blue:#0066FF;--blue2:#0052CC;--cyan:#38BDF8;--mint:#4ADE80;--coral:#F43F5E}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:92px}
-    body{margin:0;background:radial-gradient(ellipse at 76% 4%,rgba(0,102,255,.19),transparent 34%),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    a{color:var(--cyan);text-decoration:none}
-    a:hover{color:#bae6fd}
-    button,input,select,textarea{font:inherit}
-    button,a{touch-action:manipulation}
-    .container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
-    .topline{background:#061126;border-bottom:1px solid var(--line);padding:8px 16px;text-align:center;color:#cbd5e1;font:11px ui-monospace,monospace;letter-spacing:.07em}
-    .topline b{color:var(--mint)}
-    header{position:sticky;top:0;z-index:30;background:rgba(4,11,26,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
-    nav{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:12px 0}
-    .brand{display:flex;align-items:center;gap:12px;color:white;min-width:245px}
-    .brand svg{width:42px;height:42px;flex:none}
-    .brand-name{font-size:23px;font-weight:900;letter-spacing:.12em;line-height:1}
-    .brand-sub{display:block;margin-top:5px;color:#cbd5e1;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-    .navlinks{display:flex;align-items:center;justify-content:flex-end;gap:19px;flex-wrap:wrap;font-size:13px;font-weight:650}
-    .navlinks a{color:#cbd5e1}.navlinks a:hover{color:white}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border:1px solid transparent;border-radius:4px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-    .btn:hover{transform:translateY(-1px)}
-    .btn-primary{background:var(--blue);color:white;box-shadow:0 9px 28px rgba(0,102,255,.2)}
-    .btn-primary:hover{background:var(--blue2);color:white}
-    .btn-outline{border-color:#496184;background:rgba(255,255,255,.035);color:white}
-    .btn-outline:hover{border-color:var(--cyan);color:white}
-    .hero{position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1);background:radial-gradient(circle at 77% 38%,rgba(0,102,255,.28),rgba(8,22,51,.72) 45%,#040B1A 82%)}
-    .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-    .hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;padding:86px 0 58px}
-    .eyebrow{display:block;margin-bottom:13px;color:var(--mint);font:700 11px ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase}
-    h1,h2,h3,p{margin-top:0}
-    h1{max-width:760px;margin-bottom:19px;color:white;font-size:clamp(40px,5.6vw,66px);font-weight:900;line-height:1.04;letter-spacing:-.045em}
-    h1 span{color:var(--cyan)}
-    h2{margin-bottom:12px;color:white;font-size:clamp(28px,4vw,42px);font-weight:850;line-height:1.12;letter-spacing:-.035em}
-    h3{margin-bottom:9px;color:white;font-size:20px;line-height:1.25}
-    .lead{max-width:740px;color:#c4d0e0;font-size:18px;line-height:1.7}
-    .location{margin:0;color:var(--cyan);font-size:14px;font-weight:750}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 32px}
-    .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
-    .proof b{display:block;color:white;font-size:19px;font-weight:850}
-    .proof span{display:block;color:var(--muted);font-size:11px}
-    .visual{position:relative;min-height:450px;padding:22px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(12,30,66,.95),rgba(4,11,26,.98));box-shadow:0 30px 80px rgba(0,0,0,.42)}
-    .visual:before,.visual:after{position:absolute;width:25px;height:25px;content:""}
-    .visual:before{left:-7px;bottom:-7px;border-left:4px solid var(--blue);border-bottom:4px solid var(--blue)}
-    .visual:after{right:-7px;top:-7px;border-top:4px solid var(--coral);border-right:4px solid var(--coral)}
-    .visual-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid var(--line);font:11px ui-monospace,monospace;color:var(--cyan)}
-    .screen{display:grid;gap:13px;margin-top:19px}
-    .screen-row{padding:14px;border:1px solid #29456d;background:rgba(4,11,26,.62)}
-    .screen-row small{display:block;color:var(--mint);font:10px ui-monospace,monospace}
-    .screen-row strong{display:block;margin-top:4px;color:white;font-size:15px}
-    .screen-row span{display:block;color:var(--muted);font-size:12px}
-    .screen-status{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--muted);font:11px ui-monospace,monospace}
-    .dot{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px rgba(74,222,128,.75)}
-    .section{padding:76px 0;border-bottom:1px solid rgba(32,56,91,.75)}
-    .section-head{max-width:780px;margin-bottom:30px}
-    .section-head p{margin-bottom:0;color:var(--muted)}
-    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-    .card{padding:23px;border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:6px;background:linear-gradient(150deg,rgba(12,30,66,.88),rgba(7,17,39,.88))}
-    .card.mint{border-top-color:var(--mint)}
-    .card.coral{border-top-color:var(--coral)}
-    .card p{margin-bottom:0;color:var(--muted);font-size:14px}
-    .number{display:block;margin-bottom:9px;color:var(--mint);font:11px ui-monospace,monospace;letter-spacing:.08em}
-    .split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-    .panel{padding:26px;border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:7px;background:rgba(12,30,66,.66)}
-    .panel.mint-border{border-left-color:var(--mint)}
-    .muted{color:var(--muted)}
-    .fine{color:#91a1b8;font-size:11px;line-height:1.55}
-    .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid rgba(74,222,128,.25);border-radius:3px;background:rgba(74,222,128,.07);color:var(--mint);font:10px ui-monospace,monospace;letter-spacing:.08em}
-    .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
-    .control{margin:18px 0}
-    .control label{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:#e2e8f0;font-size:13px;font-weight:750}
-    .control output{color:var(--mint);font-family:ui-monospace,monospace}
-    input[type=range]{width:100%;accent-color:var(--blue)}
-    select,input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:12px;border:1px solid #385276;border-radius:4px;background:#050d1d;color:white}
-    textarea{min-height:112px;resize:vertical}
-    .result{padding:24px;border:1px solid #315078;border-top:3px solid var(--mint);border-radius:6px;background:#050d1d}
-    .result strong{display:block;margin:8px 0;color:var(--mint);font:900 clamp(26px,4vw,37px) ui-monospace,monospace}
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-    .tab{padding:9px 13px;border:1px solid #385276;border-radius:4px;background:#050d1d;color:#cbd5e1;font-size:12px;font-weight:750;cursor:pointer}
-    .tab.active{border-color:var(--blue);background:var(--blue);color:white}
-    .assistant{padding:20px;border:1px solid #315078;border-radius:8px;background:linear-gradient(150deg,#0c1e42,#050d1d);box-shadow:0 18px 54px rgba(0,0,0,.25)}
-    .assistant-bar{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);font:10px ui-monospace,monospace;color:var(--cyan)}
-    .chat{max-width:92%;margin:14px 0;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#07152b}
-    .chat.reply{margin-left:auto;border-color:#24513a;background:#08170f}
-    .chat b{display:block;color:var(--cyan);font:10px ui-monospace,monospace}
-    .chat.reply b{color:var(--mint)}
-    .chat p{margin:5px 0 0;color:#dbe5f1;font-size:13px}
-    .choices{display:flex;gap:8px;flex-wrap:wrap}
-    .choices button{padding:9px 11px;border:1px solid #385276;border-radius:4px;background:#07152b;color:#dbeafe;font-size:11px;cursor:pointer}
-    .choices button:hover{border-color:var(--cyan);color:var(--cyan)}
-    .mock{min-height:150px;padding:22px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 80% 10%,rgba(0,102,255,.35),transparent 42%),linear-gradient(135deg,#10284b,#050d1d)}
-    .mock small{color:var(--cyan);font:10px ui-monospace,monospace}
-    .mock h3{margin-top:12px;font-size:25px;letter-spacing:.06em}
-    .showcase-card{overflow:hidden;padding:0}
-    .showcopy{padding:20px}
-    .showcopy p{margin-bottom:13px}
-    .packages .card{display:flex;flex-direction:column}
-    .price{margin:12px 0 0;color:var(--cyan);font:900 31px ui-monospace,monospace}
-    .package-note{color:var(--muted);font-size:11px}
-    .features{flex:1;padding-left:19px;color:#d5deeb;font-size:13px}
-    .features li{margin:8px 0}
-    .features li::marker{color:var(--mint)}
-    .packages .btn{align-self:flex-start;margin-top:10px}
-    .care{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;margin-top:25px;padding:26px;border:1px solid var(--line);background:linear-gradient(130deg,rgba(12,30,66,.95),rgba(4,11,26,.95))}
-    .care-price{color:var(--mint);font:900 34px ui-monospace,monospace}
-    .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-    .metric{padding:15px;border:1px solid var(--line);background:#050d1d}
-    .metric b{display:block;color:var(--mint);font:850 22px ui-monospace,monospace}
-    .metric span{color:var(--muted);font-size:11px}
-    .bars{display:grid;gap:13px;margin-top:17px}
-    .bar-label{display:flex;justify-content:space-between;gap:12px;color:#d5deeb;font-size:12px}
-    .bar-track{height:7px;margin-top:6px;background:#1b2a43}
-    .bar-fill{height:100%;background:var(--blue)}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    .field{display:grid;gap:6px}
-    .field.full{grid-column:1/-1}
-    .field label{color:#dbe5f1;font-size:12px;font-weight:750}
-    .form-status{min-height:20px;margin:13px 0 0;color:var(--mint);font-size:12px}
-    .faq details{padding:17px 0;border-bottom:1px solid var(--line)}
-    .faq summary{color:white;font-weight:750;cursor:pointer}
-    .faq details p{margin:9px 0 0;color:var(--muted);font-size:14px}
-    footer{padding:30px 0;color:var(--muted);font-size:12px}
-    .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
-    .foot strong{color:white}
-    @media(max-width:980px){.hero-grid{grid-template-columns:1fr  .85fr;gap:28px}.navlinks{gap:12px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:760px){nav{align-items:flex-start;flex-direction:column}.navlinks{justify-content:flex-start}.hero-grid,.split,.demo-grid,.care{grid-template-columns:1fr}.visual{min-height:0}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.section{padding:58px 0}.hero-grid{padding:60px 0 45px}}
-    @media(max-width:520px){.container{width:calc(100% - 28px)}.grid4{grid-template-columns:1fr}.proof{gap:8px}.proof b{font-size:16px}.proof span{font-size:10px}.actions .btn{width:100%}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.metric-grid{grid-template-columns:1fr}.brand{min-width:0}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#040B1A">
+<meta name="description" content="KOVA Web Design & Application Development builds conversion-focused websites, custom business applications, quote calculators, client portals, appointment booking, and AI receptionist integrations for fintech startups and small businesses in Augusta, Waynesboro, the CSRA, and remote markets.">
+<meta name="author" content="Daemon Engineering Solutions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KOVA Web Design & Application Development">
+<meta property="og:description" content="Websites and custom applications built to win more business. Fintech and small-business web engineering, custom tools, booking and AI receptionist integrations.">
+<meta property="og:url" content="https://daemon-engineering-solutions.lebarionellison.workers.dev/kova.html">
+<title>KOVA Web Design &amp; Application Development | Augusta, Waynesboro &amp; Remote</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23040B1A'/%3E%3Cpath d='M10 30V10H30M10 70V90H30' stroke='%230066FF' stroke-width='5' fill='none'/%3E%3Cpath d='M70 10H90V30M70 90H90V70' stroke='%23F43F5E' stroke-width='5' fill='none'/%3E%3Cpolygon points='24,18 39,18 39,82 24,82' fill='%232563EB'/%3E%3Cpolygon points='39,47 64,18 81,18 52,50' fill='%2338BDF8'/%3E%3Cpolygon points='44,45 55,45 81,82 63,82' fill='%230066FF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#040B1A;--navy:#081633;--card:#0C1E42;--blue:#0066FF;--blueHover:#0052CC;--cyan:#38BDF8;--mint:#4ADE80;--coral:#F43F5E;--ink:#0B1730;--paper:#F3F7FC;--white:#F8FAFC;--muted:#AAB9CE;--line:#243A5B;--max:1200px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(var(--max),calc(100% - 42px));margin-inline:auto}
+.topbar{background:#030916;color:#c7d4e6;border-bottom:1px solid #1b3458;padding:8px 14px;text-align:center;font:800 10px ui-monospace,monospace;letter-spacing:.12em}
+.topbar b{color:var(--mint)}
+header{position:sticky;top:0;z-index:50;background:rgba(4,11,26,.96);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;color:white;min-width:250px}
+.brand svg{width:44px;height:44px;flex:none}
+.brandName{display:block;font:900 24px/1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.1em}
+.brandSub{display:block;margin-top:6px;color:#c4d0df;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.navlinks{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
+.navlinks a{color:#c6d2e2;font-size:12px;font-weight:700}
+.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 18px;border:1px solid transparent;border-radius:4px;font-size:12px;font-weight:850;letter-spacing:.015em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btnBlue{background:var(--blue);color:white;box-shadow:0 8px 25px #0066ff33}
+.btnBlue:hover{background:var(--blueHover);color:white}
+.btnLine{border-color:#7890ae;color:white;background:#ffffff08}
+.btnLine:hover{border-color:var(--cyan);color:white}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 36%,#0066ff55 0,transparent 37%),radial-gradient(circle at 10% 90%,#0b3a6d55 0,transparent 36%),linear-gradient(115deg,#040b1a 0%,#081633 58%,#0b2142 100%);color:white}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(to right,#ffffff24 1px,transparent 1px),linear-gradient(to bottom,#ffffff24 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 92%)}
+.heroGrid{position:relative;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:56px;padding:78px 0 58px}
+.eyebrow{display:block;margin-bottom:14px;color:var(--mint);font:900 10px ui-monospace,monospace;letter-spacing:.19em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:760px;margin-bottom:18px;font:900 clamp(43px,5.6vw,69px)/1.02 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.055em}
+h1 span{color:var(--cyan)}
+.location{margin:0;color:var(--cyan);font-size:14px;font-weight:800}
+.lead{max-width:700px;margin:18px 0 0;color:#cbd8e8;font-size:17px;line-height:1.75}
+.lead strong{color:white}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0 32px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:21px;border-top:1px solid #ffffff24}
+.proof b{display:block;color:white;font:850 18px "Plus Jakarta Sans",Inter,sans-serif}
+.proof span{display:block;color:#aabbd0;font-size:10px}
+.heroVisual{position:relative;min-height:430px;padding:22px;border:1px solid #ffffff2c;border-radius:10px;background:linear-gradient(145deg,#10284b,#061126 75%);box-shadow:0 24px 70px #0008}
+.heroVisual:before,.heroVisual:after{content:"";position:absolute;width:25px;height:25px}
+.heroVisual:before{bottom:-7px;left:-7px;border-bottom:4px solid var(--blue);border-left:4px solid var(--blue)}
+.heroVisual:after{top:-7px;right:-7px;border-top:4px solid var(--coral);border-right:4px solid var(--coral)}
+.visualTop{display:flex;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid #294365;color:var(--cyan);font:800 10px ui-monospace,monospace}
+.previewWindow{display:grid;gap:12px;margin-top:17px}
+.previewRow{padding:14px 15px;border:1px solid #294365;border-radius:5px;background:#050e1f}
+.previewRow small{display:block;color:var(--mint);font:800 9px ui-monospace,monospace;letter-spacing:.1em}
+.previewRow strong{display:block;margin:5px 0 2px;color:white;font-size:14px}
+.previewRow span{display:block;color:#a8b9cf;font-size:11px}
+.visualBottom{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#aec0d5;font:800 9px ui-monospace,monospace}
+.liveDot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 11px #4ade80}
+.trustStrip{background:#081633;color:white;border-top:1px solid #203a61;border-bottom:1px solid #203a61}
+.trustInner{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:19px 0}
+.trustItem{padding-left:13px;border-left:2px solid var(--cyan)}
+.trustItem b{display:block;color:white;font:800 13px "Plus Jakarta Sans",Inter,sans-serif}
+.trustItem span{color:#9eb1c9;font-size:10px}
+.section{padding:78px 0}
+.sectionLight{background:white}
+.sectionDark{background:#071326;color:white}
+.sectionBlue{background:#eaf2ff}
+.sectionHead{max-width:780px;margin-bottom:32px}
+.sectionHead .eyebrow{color:#0872d9}
+.sectionDark .sectionHead .eyebrow{color:var(--mint)}
+.sectionHead h2{margin:0 0 12px;font:850 clamp(29px,4vw,44px)/1.12 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.04em}
+.sectionHead p{margin:0;color:#63748a;font-size:15px}
+.sectionDark .sectionHead p{color:#b4c4d7}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{padding:24px;border:1px solid #d8e2ee;border-top:3px solid var(--blue);border-radius:6px;background:#fff;box-shadow:0 10px 30px #10294a0a}
+.card.mint{border-top-color:var(--mint)}
+.card.coral{border-top-color:var(--coral)}
+.card.dark{background:#0b1c36;border-color:#294365;color:white}
+.card.dark p{color:#aebed1}
+.card .num{display:block;margin-bottom:10px;color:#0872d9;font:900 10px ui-monospace,monospace;letter-spacing:.11em}
+.card.dark .num{color:var(--mint)}
+.card h3{margin:0 0 9px;font:800 19px/1.2 "Plus Jakarta Sans",Inter,sans-serif}
+.card p{margin:0;color:#63748a;font-size:13px}
+.splitFeature{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.featurePanel{position:relative;overflow:hidden;min-height:260px;padding:30px;border:1px solid #284466;border-radius:8px;background:radial-gradient(circle at 100% 0,#0066ff44,transparent 45%),linear-gradient(140deg,#10284b,#071326);color:white}
+.featurePanel.coralGlow{background:radial-gradient(circle at 100% 0,#f43f5e33,transparent 45%),linear-gradient(140deg,#162442,#071326)}
+.featurePanel .num{color:var(--cyan);font:900 10px ui-monospace,monospace;letter-spacing:.13em}
+.featurePanel h3{max-width:450px;margin:14px 0 10px;font:850 30px/1.12 "Plus Jakarta Sans",Inter,sans-serif}
+.featurePanel p{max-width:520px;margin:0;color:#c1d0e0;font-size:13px}
+.featurePanel .miniLine{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
+.miniLine span{padding:6px 8px;border:1px solid #7191b566;border-radius:3px;color:#d4e7fa;font:800 9px ui-monospace,monospace}
+.showcaseCard{overflow:hidden;padding:0}
+.showcaseArt{min-height:155px;padding:22px;background:radial-gradient(circle at 85% 15%,#168cff55,transparent 38%),linear-gradient(130deg,#10294b,#071326);color:white}
+.showcaseArt.coralArt{background:radial-gradient(circle at 85% 15%,#f43f5e55,transparent 38%),linear-gradient(130deg,#2d1d3c,#071326)}
+.showcaseArt small{color:var(--cyan);font:900 9px ui-monospace,monospace;letter-spacing:.1em}
+.showcaseArt strong{display:block;margin-top:22px;font:900 23px "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:.04em}
+.showcaseCopy{padding:20px}
+.showcaseCopy h3{margin:0 0 8px;font-size:17px}
+.showcaseCopy p{margin:0 0 13px;color:#63748a;font-size:12px}
+.showcaseCopy span{color:#0872d9;font-size:11px;font-weight:850}
+.demoShell{padding:26px;border:1px solid #cbd9e9;border-radius:9px;background:#fff;box-shadow:0 14px 38px #10294a10}
+.demoHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.demoHeader strong{font:850 16px "Plus Jakarta Sans",Inter,sans-serif}
+.demoTag{padding:5px 8px;border:1px solid #b7d5f7;border-radius:3px;background:#eff7ff;color:#0759a5;font:800 9px ui-monospace,monospace}
+.demoGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.control{margin:17px 0}
+.control label{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:#26364e;font-size:12px;font-weight:800}
+.control output{color:#0872d9;font-family:ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select,input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:12px;border:1px solid #c6d5e6;border-radius:4px;background:white;color:#14233a}
+textarea{min-height:110px;resize:vertical}
+.resultBox{padding:22px;border:1px solid #b7d4f7;border-top:4px solid var(--mint);border-radius:5px;background:#f4f9ff}
+.resultBox small{color:#0872d9;font:900 9px ui-monospace,monospace;letter-spacing:.13em}
+.resultBox strong{display:block;margin:9px 0;color:#0b264d;font:900 clamp(26px,4vw,37px) ui-monospace,monospace}
+.resultBox p{margin:0;color:#63748a;font-size:11px}
+.assistantLayout{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:start}
+.assistantIntro{display:grid;gap:12px}
+.assistantBox{padding:20px;border:1px solid #284466;border-radius:8px;background:linear-gradient(145deg,#10284b,#061126);color:white}
+.assistantBar{display:flex;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #294365;color:var(--cyan);font:900 9px ui-monospace,monospace}
+.chat{max-width:93%;margin:14px 0;padding:12px 14px;border:1px solid #284466;border-radius:7px;background:#07152b}
+.chat.reply{margin-left:auto;border-color:#28603e;background:#0b2017}
+.chat b{display:block;color:var(--cyan);font:900 9px ui-monospace,monospace}
+.chat.reply b{color:var(--mint)}
+.chat p{margin:5px 0 0;color:#d6e3f2;font-size:12px}
+.choices{display:flex;gap:7px;flex-wrap:wrap}
+.choices button{padding:9px 10px;border:1px solid #456487;border-radius:4px;background:#09182d;color:#d9e7f7;font-size:10px;font-weight:750;cursor:pointer}
+.choices button:hover{border-color:var(--cyan);color:var(--cyan)}
+.analytics{padding:26px;border:1px solid #293f60;border-radius:8px;background:#0a1930;color:white}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab{padding:8px 11px;border:1px solid #3b577a;border-radius:4px;background:#071326;color:#c3d4e9;font-size:10px;font-weight:850;cursor:pointer}
+.tab.active{border-color:var(--blue);background:var(--blue);color:white}
+.metricGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.metric{padding:13px;border:1px solid #263f62;background:#061225}
+.metric b{display:block;color:var(--mint);font:900 20px ui-monospace,monospace}
+.metric span{color:#9fb2c9;font-size:9px}
+.bars{display:grid;gap:12px}
+.barLabel{display:flex;justify-content:space-between;gap:10px;color:#d8e5f3;font-size:11px}
+.barTrack{height:7px;margin-top:5px;background:#223754}
+.barFill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.careBand{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;margin-top:22px;padding:26px;border:1px solid #284466;border-radius:8px;background:linear-gradient(120deg,#0c2040,#081326);color:white}
+.careBand h3{margin:10px 0;font:850 23px "Plus Jakarta Sans",Inter,sans-serif}
+.careBand p{margin:0;color:#b5c6da;font-size:12px}
+.carePrice{color:var(--mint);font:900 34px ui-monospace,monospace}
+.carePrice small{display:block;color:#a9bdd3;font:700 10px Inter,sans-serif}
+.packages .card{display:flex;flex-direction:column;min-height:420px}
+.popular{outline:2px solid var(--blue);outline-offset:1px}
+.popularBadge{align-self:flex-start;margin-bottom:12px;padding:5px 8px;border-radius:3px;background:#e6f1ff;color:#0759a5;font:900 9px ui-monospace,monospace;letter-spacing:.08em}
+.price{margin:12px 0 1px;color:#075ec7;font:900 32px ui-monospace,monospace}
+.priceNote{color:#7b8da4;font-size:10px}
+.features{flex:1;padding-left:17px;color:#42536b;font-size:12px}
+.features li{margin:8px 0}
+.features li::marker{color:#16a34a}
+.packages .btn{align-self:flex-start;margin-top:12px}
+.formWrap{padding:27px;border:1px solid #ccdaea;border-radius:8px;background:white;box-shadow:0 14px 38px #10294a0d}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{color:#2c3d55;font-size:11px;font-weight:850}
+.formStatus{min-height:22px;margin:12px 0 0;color:#087a40;font-size:12px}
+.fine{color:#77869a;font-size:10px;line-height:1.55}
+.faq details{padding:16px 0;border-bottom:1px solid #d5e0ec}
+.faq summary{color:#172a46;font-weight:850;font-size:13px;cursor:pointer}
+.faq details p{margin:8px 0 0;color:#63748a;font-size:12px}
+footer{background:#030916;color:#a9bad0;padding:30px 0}
+.footerGrid{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .brand{min-width:0}
+.footerRight{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:11px}
+footer a:hover{color:white}
+@media(max-width:960px){.navlinks{gap:12px}.heroGrid{gap:25px}.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){.nav{align-items:flex-start;flex-direction:column;padding:12px 0}.navlinks{justify-content:flex-start}.navlinks a:not(.btn){display:none}.heroGrid,.splitFeature,.demoGrid,.assistantLayout,.careBand{grid-template-columns:1fr}.heroGrid{padding:58px 0 42px}.heroVisual{min-height:0}.grid3{grid-template-columns:1fr}.section{padding:58px 0}.trustInner{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{width:calc(100% - 28px)}.grid4{grid-template-columns:1fr}.proof{gap:8px}.proof b{font-size:15px}.actions .btn{width:100%}.metricGrid{grid-template-columns:1fr}.formGrid{grid-template-columns:1fr}.field.full{grid-column:auto}.carePrice{font-size:30px}.hero h1{font-size:43px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="topline">[ DAEMON ENGINEERING SOLUTIONS ] <b>KOVA WEB DESIGN &amp; APPLICATION DEVELOPMENT</b> · CSRA + REMOTE</div>
-  <header>
-    <nav class="container" aria-label="Main navigation">
-      <a class="brand" href="#" aria-label="KOVA home">
-        <svg viewBox="0 0 100 100" fill="none" role="img" aria-label="KOVA geometric mark">
-          <defs>
-            <linearGradient id="kovaMain" x1="20" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0066FF"/><stop offset=".55" stop-color="#0EA5E9"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
-            <linearGradient id="kovaFacet" x1="25" y1="20" x2="55" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#0284C7"/></linearGradient>
-          </defs>
-          <path d="M10 30V10H30M10 70V90H30" stroke="#0066FF" stroke-width="5" stroke-linecap="square"/>
-          <path d="M70 10H90V30M70 90H90V70" stroke="#F43F5E" stroke-width="5" stroke-linecap="square"/>
-          <polygon points="24,18 39,18 39,82 24,82" fill="url(#kovaFacet)"/>
-          <polygon points="39,47 64,18 81,18 52,50" fill="url(#kovaMain)"/>
-          <polygon points="44,45 55,45 81,82 63,82" fill="url(#kovaMain)"/>
-        </svg>
-        <span><span class="brand-name">KOVA</span><span class="brand-sub">Web Design &amp; Application Development</span></span>
-      </a>
-      <div class="navlinks">
-        <a href="#services">Services</a><a href="#industries">Who We Build For</a><a href="#playground">Interactive Demos</a><a href="#work">Selected Builds</a><a href="#growth-care">Care &amp; Analytics</a><a href="#pricing">Pricing</a>
-        <a class="btn btn-primary" href="#quote">Free Homepage Preview <span aria-hidden="true">›</span></a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Web design · custom applications · AI tools · growth analytics</span>
-          <h1>Websites &amp; custom applications <span>built to win more business.</span></h1>
-          <p class="location">Augusta &amp; Waynesboro, Georgia · Local and remote engineering</p>
-          <p class="lead" style="margin-top:18px"><strong>KOVA Web Design &amp; Application Development</strong> pairs modern, conversion-focused websites with custom business software—interactive quote calculators, 24/7 AI receptionist integrations, booking systems, client portals, and workflow automation.</p>
-          <div class="actions"><a class="btn btn-primary" href="#quote">Request a Free Homepage Preview <span aria-hidden="true">›</span></a><a class="btn btn-outline" href="#playground">Test Interactive Demos</a></div>
-          <div class="proof">
-            <div><b>Web + Apps</b><span>Design and application logic</span></div>
-            <div><b>Clear Pricing</b><span>Scope before work begins</span></div>
-            <div><b>Local + Remote</b><span>CSRA and beyond</span></div>
-          </div>
-        </div>
-        <div class="visual" aria-label="KOVA web and application engineering process preview">
-          <div class="visual-head"><span>KOVA / DELIVERY SYSTEM</span><span>BUILD PREVIEW</span></div>
-          <div class="screen">
-            <div class="screen-row"><small>01 / WEB DESIGN</small><strong>Brand and conversion experience</strong><span>Responsive pages · clear offers · local search foundations</span></div>
-            <div class="screen-row"><small>02 / APPLICATION DEVELOPMENT</small><strong>Interactive business workflows</strong><span>Quote engines · portals · scheduling · custom logic</span></div>
-            <div class="screen-row"><small>03 / AI AND AUTOMATION</small><strong>Helpful customer interactions</strong><span>FAQ assistants · appointment requests · call routing</span></div>
-            <div class="screen-row"><small>04 / DELIVERY AND CARE</small><strong>Launch, maintain, improve</strong><span>Hosting options · updates · performance review</span></div>
-          </div>
-          <div class="screen-status"><span><i class="dot"></i>HUMAN-REVIEWED DELIVERY</span><span>KOVA / CSRA + REMOTE</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Two disciplines · one partner</span><h2>High-converting web design meets custom application development.</h2><p>Turn your website from a static brochure into a useful business tool. KOVA brings visual design, local search foundations, application logic, and workflow integration together.</p></div>
-        <div class="grid2">
-          <article class="card"><span class="number">PILLAR 01 · WEB DESIGN</span><h3>Conversion &amp; brand authority</h3><p>Modern websites designed to make your business easy to understand and easy to contact. Clear service pages, mobile-ready layouts, lead forms, and practical local visibility foundations.</p></article>
-          <article class="card mint"><span class="number">PILLAR 02 · APPLICATION DEVELOPMENT</span><h3>Custom logic &amp; automation</h3><p>Interactive quote engines, booking workflows, customer portals, dashboards, and AI-assisted customer experiences built around your business process.</p></article>
-        </div>
-        <div class="grid4" style="margin-top:17px">
-          <article class="card"><span class="number">01</span><h3>Business websites</h3><p>Responsive sites, service pages, lead capture, and conversion-focused content.</p></article>
-          <article class="card mint"><span class="number">02</span><h3>Quote calculators</h3><p>Instant estimate tools, configurators, pricing options, and guided inquiries.</p></article>
-          <article class="card coral"><span class="number">03</span><h3>Client portals</h3><p>Securely scoped intake, status dashboards, account workflows, and integrations.</p></article>
-          <article class="card"><span class="number">04</span><h3>AI receptionist</h3><p>FAQ assistants, appointment requests, callback capture, and voice-service integration.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="industries">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Who we build for</span><h2>Digital experiences for fintech founders and small-business operators.</h2><p>Explain your service clearly, guide customers to the right next step, and reduce repetitive manual work.</p></div>
-        <div class="grid3">
-          <article class="card mint"><span class="number">01 · FINTECH STARTUPS</span><h3>Fintech &amp; payments</h3><p>Product websites, onboarding paths, pricing explainers, calculators, and lead qualification for small fintech and payment-technology companies.</p></article>
-          <article class="card"><span class="number">02 · FINANCIAL SERVICES</span><h3>Financial-service businesses</h3><p>Websites and intake experiences for bookkeeping, tax, advisory, lending-support, and other financial-service providers.</p></article>
-          <article class="card coral"><span class="number">03 · LOCAL &amp; GROWING</span><h3>Small businesses</h3><p>Service websites, quote tools, booking flows, client intake, and customer follow-up for contractors and professional services.</p></article>
-        </div>
-        <p class="fine" style="margin-top:17px">KOVA provides website and application engineering, not banking, lending, investment, payment-processing, legal, or regulatory-compliance services. Regulated-data workflows and payment integrations require a separate vendor, security, privacy, and contractual review. Payment credentials should be handled only by approved payment providers.</p>
-      </div>
-    </section>
-
-    <section class="section" id="playground">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Interactive application demo</span><h2>Try the tools KOVA can build into your website.</h2><p>Explore a sample quote configurator and an AI receptionist interaction. These demos illustrate possible behavior; they are not connected to a live calendar, CRM, AI model, or telephone network.</p></div>
-        <div class="panel">
-          <span class="tag">INTERACTIVE QUOTE CONFIGURATOR · SAMPLE</span>
-          <div class="demo-grid" style="margin-top:15px">
-            <div>
-              <div class="control"><label for="projectSize">Project size <output id="sizeValue">2,200 sq ft</output></label><input id="projectSize" type="range" min="800" max="5000" step="100" value="2200"></div>
-              <div class="control"><label for="serviceTier">Service tier</label><select id="serviceTier"><option value="1">Standard</option><option value="1.25" selected>Enhanced</option><option value="1.55">Premium</option></select></div>
-              <p class="fine">Illustrative calculator for demonstration only. Real pricing rules are set with each client during discovery.</p>
-            </div>
-            <div class="result"><span class="eyebrow">Illustrative estimate range</span><strong id="estimateValue">$9,680 – $11,422</strong><p class="fine">Example output only—not a contractor quote or guaranteed project price.</p><a class="btn btn-primary" href="#quote">Build a Calculator for My Business ›</a></div>
-          </div>
-        </div>
-
-        <div class="split" style="margin-top:23px">
-          <div>
-            <span class="eyebrow">24/7 AI receptionist integration</span><h2 style="font-size:30px">Help customers get answers and take the next step.</h2>
-            <p class="muted">A configured assistant can use business-approved FAQs, collect appointment preferences, and route callback requests. Live scheduling and calls require approved calendar and telephony integrations.</p>
-            <div class="grid2">
-              <article class="card"><span class="number">01 · ANSWER</span><h3>Common questions</h3><p>Services, hours, locations, and next steps.</p></article>
-              <article class="card mint"><span class="number">02 · SCHEDULE</span><h3>Appointment requests</h3><p>Collect preferences and check connected availability.</p></article>
-            </div>
-          </div>
-          <div class="assistant">
-            <div class="assistant-bar"><span><i class="dot"></i>KOVA ASSISTANT / DEMO</span><span>PREVIEW ONLY</span></div>
-            <div class="chat"><b>ASSISTANT</b><p>Hi! I can answer common questions, help start an appointment request, or collect a callback request.</p></div>
-            <div class="choices"><button type="button" data-demo="area">Service area</button><button type="button" data-demo="booking">Appointment</button><button type="button" data-demo="callback">Request a call</button></div>
-            <div class="chat reply" id="assistantResponse"><b>PREVIEW RESPONSE</b><p>Choose an example above to see how a website assistant could respond.</p></div>
-            <p class="fine">This is a scripted interaction preview, not a live AI receptionist and not a confirmed booking or call.</p>
-            <a class="btn btn-outline" href="#quote">Discuss an AI Receptionist ›</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Selected builds</span><h2>Application engineering from the Daemon portfolio.</h2><p>KOVA is the web design and application development brand within Daemon Engineering Solutions. Explore related engineering work.</p></div>
-        <div class="grid2">
-          <article class="card showcase-card">
-            <div class="mock"><small>PRODUCT SHOWCASE · CONFIGURATOR</small><h3>DAEMON RACKS</h3><p class="fine">Virtual server rack planning concept</p></div>
-            <div class="showcopy"><h3>Interactive hardware configuration</h3><p>Explore a configuration experience for selecting infrastructure components and reviewing a proposed build.</p><a href="https://daemon-engineering-solutions.lebarionellison.workers.dev/racks.html" target="_blank" rel="noopener noreferrer">Explore DAEMON RACKS ↗</a></div>
-          </article>
-          <article class="card showcase-card mint">
-            <div class="mock"><small>PRODUCT SHOWCASE · GOVERNANCE</small><h3>DAEMON ACE</h3><p class="fine">AI infrastructure pre-flight governance</p></div>
-            <div class="showcopy"><h3>Pre-flight security and delivery</h3><p>DAEMON ACE is a developing governance and DevSecOps product focused on policy checks, reviewable remediation proposals, and traceable delivery evidence.</p><a href="https://daemon-engineering-solutions.lebarionellison.workers.dev/daemon-ace.html" target="_blank" rel="noopener noreferrer">Explore DAEMON ACE ↗</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="growth-care">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Ongoing care &amp; growth</span><h2>A website that can evolve as your business grows.</h2><p>Keep the site maintained and make room for new services, locations, and customer journeys without treating every small update as a separate redesign project.</p></div>
-        <div class="grid4">
-          <article class="card"><span class="number">01 · SITE MAINTENANCE</span><h3>Routine care</h3><p>Hosting coordination, uptime checks, routine content updates, and basic site maintenance.</p></article>
-          <article class="card mint"><span class="number">02 · PAGE REFRESHES</span><h3>Keep pages current</h3><p>Refresh an existing standard page as your offers, content, or seasonal campaigns change.</p></article>
-          <article class="card coral"><span class="number">03 · PAGE EXPANSION</span><h3>Add new pages</h3><p>Build a standard service or location page as your business expands into a new market.</p></article>
-          <article class="card"><span class="number">04 · REGIONAL ANALYTICS</span><h3>Understand lead sources</h3><p>Review page activity, inquiry sources, and regional interest with an agreed analytics setup.</p></article>
-        </div>
-        <div class="care">
-          <div><span class="tag">OPTIONAL MONTHLY MEMBERSHIP</span><h3 style="margin-top:13px">KOVA Growth &amp; Care Plan</h3><p class="muted">Includes routine site care plus either one standard page refresh or one new standard service/location page per membership month at $0 additional design/build fee. Custom application work, major redesigns, premium integrations, paid third-party services, and additional page work are scoped and priced separately.</p><p class="fine">The first 30 days are included with a new build. After that, the plan is $129/month. The $0 page refresh/expansion benefit is limited to one standard item per membership month, as defined in the service agreement.</p></div>
-          <div><div class="care-price">$129/mo</div><span class="muted">after the first 30 days</span><p style="margin-top:13px"><a class="btn btn-primary" href="#quote">Add Growth &amp; Care ›</a></p></div>
-        </div>
-        <div class="panel" style="margin-top:20px">
-          <div class="split">
-            <div><span class="tag">SAMPLE DASHBOARD · SIMULATED DATA</span><h3 style="margin-top:13px">Regional &amp; page growth tracker</h3><p class="fine">The sample figures below are demonstration data only—not KOVA customer results or verified performance claims.</p></div>
-            <div><div class="tabs" style="margin-top:0"><button class="tab active" data-analytics="contractor">Contractor</button><button class="tab" data-analytics="clinic">Clinic</button><button class="tab" data-analytics="advisory">Advisory</button></div><div class="metric-grid"><div class="metric"><b id="metricGrowth">+28%</b><span>Sample lead growth</span></div><div class="metric"><b id="metricConversion">14.2%</b><span>Sample conversion</span></div><div class="metric"><b id="metricPage">/quote</b><span>Top sample page</span></div></div></div>
-          </div>
-          <div class="bars" id="regionBars">
-            <div><div class="bar-label"><span>Augusta, GA</span><span>42%</span></div><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div></div>
-            <div><div class="bar-label"><span>Waynesboro, GA</span><span>31%</span></div><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div></div>
-            <div><div class="bar-label"><span>Evans &amp; Grovetown, GA</span><span>27%</span></div><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div></div>
-          </div>
-          <p class="fine" id="analyticsInsight" style="margin-top:15px">Sample insight: a dedicated service page can help organize local search traffic and inquiries.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Transparent starting packages</span><h2>Clear starting prices. Scope confirmed before work begins.</h2><p>Choose a starting point. Final deliverables, content, integrations, hosting, payment milestones, and schedule are documented in a written proposal.</p></div>
-        <div class="grid3 packages">
-          <article class="card"><span class="number">TIER 01 · STARTER WEB DESIGN</span><h3>Business Website</h3><div class="price">$1,200</div><div class="package-note">Includes the first 30 days of Growth &amp; Care</div><ul class="features"><li>Up to 5 custom, mobile-ready pages</li><li>Click-to-call and lead inquiry form</li><li>Augusta and Waynesboro local SEO foundation</li><li>Target launch: 5–7 business days after content approval</li></ul><a class="btn btn-outline" href="#quote" data-package="Starter Web Design">Select Starter</a></article>
-          <article class="card mint"><span class="tag">MOST POPULAR</span><span class="number" style="margin-top:10px">TIER 02 · WEB + QUOTE APP</span><h3>Website + Calculator</h3><div class="price">$2,200</div><div class="package-note">Includes the first 30 days of Growth &amp; Care</div><ul class="features"><li>Everything in Starter</li><li>Custom interactive quote or pricing app</li><li>Booking or lead-alert workflow scope</li><li>Target launch: 7–10 business days after approvals</li></ul><a class="btn btn-primary" href="#quote" data-package="Web + Quote App">Select Web + Quote App</a></article>
-          <article class="card"><span class="number">TIER 03 · CUSTOM APPLICATION</span><h3>Custom Web Application</h3><div class="price">$3,500+</div><div class="package-note">Includes the first 30 days of Growth &amp; Care</div><ul class="features"><li>Client portals, dashboards, and workflows</li><li>AI receptionist integration scope</li><li>CRM, payment-provider, and API integrations</li><li>Typical target: 2–4 weeks, confirmed after discovery</li></ul><a class="btn btn-outline" href="#quote" data-package="Custom Application">Scope Custom App</a></article>
-        </div>
-        <p class="fine" style="margin-top:17px">Proposed payment structure: 50% deposit to begin and 50% at launch after approval, subject to the final written agreement. Domain registration, paid third-party services, provider usage, taxes, and work outside the agreed scope are not included unless stated.</p>
-      </div>
-    </section>
-
-    <section class="section" id="quote">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Zero-obligation first step · CSRA + remote</span><h2>Request a free custom homepage preview.</h2><p>Share your business and what you want to build. KOVA can prepare a homepage concept before you commit to a paid project. The 48-hour preview target is confirmed after the request is reviewed.</p></div>
-        <div class="panel mint-border">
-          <form id="inquiryForm">
-            <div class="form-grid">
-              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Name"></div>
-              <div class="field"><label for="business">Business name and city</label><input id="business" name="business" type="text" maxlength="160" required placeholder="Business · City"></div>
-              <div class="field"><label for="email">Business email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@business.com"></div>
-              <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Best callback number"></div>
-              <div class="field full"><label for="interest">What do you need?</label><select id="interest" name="interest" required><option value="">Choose a project type</option><option>Free Homepage Preview + Starter Website ($1,200)</option><option>Website + Interactive Quote App ($2,200)</option><option>Custom Application / Portal / AI Receptionist ($3,500+)</option><option>Website Redesign + Growth &amp; Care Plan</option></select></div>
-              <div class="field full"><label for="details">Project goals (optional)</label><textarea id="details" name="details" maxlength="3000" placeholder="Tell us about your business, customers, and what you want the site or app to do."></textarea></div>
-            </div>
-            <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-            <div class="actions" style="margin-bottom:0"><button class="btn btn-primary" type="submit">Send My Free Preview Request ›</button><a class="btn btn-outline" href="mailto:daemonengineeringsolutions@gmail.com?subject=KOVA%20Web%20Project%20Inquiry">Email KOVA Directly</a></div>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-            <p class="fine">Your request is sent to the Daemon Engineering Solutions inquiry endpoint and stored in its inquiry queue. Email alerts depend on notification configuration. Contact: daemonengineeringsolutions@gmail.com.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq" id="faq">
-      <div class="container">
-        <div class="section-head"><span class="eyebrow">Frequently asked questions</span><h2>Before we start.</h2></div>
-        <details><summary>Where does KOVA work?</summary><p>KOVA serves Waynesboro, Augusta, Evans, Grovetown, the CSRA, and remote clients. Local availability and project requirements are confirmed during discovery.</p></details>
-        <details><summary>Are the package prices final?</summary><p>They are transparent starting prices. Final scope, deliverables, schedule, hosting, third-party costs, and payment milestones are confirmed in a written proposal.</p></details>
-        <details><summary>Can KOVA build an AI receptionist?</summary><p>Yes, as a scoped integration project. The demo on this page is scripted and does not make live calls, book appointments, or connect to an AI model. A live implementation requires provider selection, configuration, and testing.</p></details>
-        <details><summary>Can you build fintech or regulated-data applications?</summary><p>KOVA can scope websites and application interfaces for financial-service businesses. Regulated-data and payment workflows require a separate security, privacy, vendor, and contractual review. KOVA does not provide banking, investment, lending, legal, or compliance services.</p></details>
-        <details><summary>Who owns the website?</summary><p>Ownership, access, source-code handoff, hosting, and any third-party licenses are defined in the project agreement. The goal is a clear handoff with agreed deliverables and access.</p></details>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container foot">
-      <a class="brand" href="#top" aria-label="KOVA Web Design and Application Development">
-        <svg viewBox="0 0 100 100" fill="none" width="36" height="36" role="img" aria-hidden="true">
-          <path d="M10 30V10H30M10 70V90H30" stroke="#0066FF" stroke-width="5" stroke-linecap="square"/>
-          <path d="M70 10H90V30M70 90H90V70" stroke="#F43F5E" stroke-width="5" stroke-linecap="square"/>
-          <polygon points="24,18 39,18 39,82 24,82" fill="#2563EB"/>
-          <polygon points="39,47 64,18 81,18 52,50" fill="#38BDF8"/>
-          <polygon points="44,45 55,45 81,82 63,82" fill="#0066FF"/>
-        </svg>
-        <span><span class="brand-name">KOVA</span><span class="brand-sub">Web Design &amp; Application Development</span></span>
-      </a>
-      <span>Waynesboro · Augusta · CSRA · Remote</span>
-      <span>A Daemon Engineering Solutions company</span>
-      <a href="mailto:daemonengineeringsolutions@gmail.com">Contact KOVA ↗</a>
-      <small class="fine" style="flex-basis:100%;text-align:center">© <span id="year"></span> KOVA Web Design &amp; Application Development. All rights reserved.</small>
+<div class="topbar">A DAEMON ENGINEERING SOLUTIONS COMPANY <b>· KOVA WEB + APPLICATION STUDIO</b> · AUGUSTA / WAYNESBORO / REMOTE</div>
+<header>
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="KOVA home">
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs><linearGradient id="kovaLogoBlue" x1="20" y1="15" x2="80" y2="85"><stop offset="0" stop-color="#0066FF"/><stop offset=".55" stop-color="#0EA5E9"/><stop offset="1" stop-color="#38BDF8"/></linearGradient><linearGradient id="kovaLogoFacet" x1="25" y1="20" x2="55" y2="80"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs>
+        <path d="M10 30V10H30M10 70V90H30" stroke="#0066FF" stroke-width="5" stroke-linecap="square"/><path d="M70 10H90V30M70 90H90V70" stroke="#F43F5E" stroke-width="5" stroke-linecap="square"/>
+        <polygon points="24,18 39,18 39,82 24,82" fill="url(#kovaLogoFacet)"/><polygon points="39,47 64,18 81,18 52,50" fill="url(#kovaLogoBlue)"/><polygon points="44,45 55,45 81,82 63,82" fill="url(#kovaLogoBlue)"/>
+      </svg>
+      <span><span class="brandName">KOVA</span><span class="brandSub">Web Design &amp; Application Development</span></span>
+    </a>
+    <div class="navlinks">
+      <a href="#services">Services</a><a href="#work">Selected Builds</a><a href="#playground">Interactive Demos</a><a href="#growth-care">Care &amp; Analytics</a><a href="#pricing">Pricing</a>
+      <a class="btn btnBlue" href="#quote">Free Homepage Preview ›</a>
     </div>
-  </footer>
+  </nav>
+</header>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+<main>
+<section class="hero" id="top">
+  <div class="wrap heroGrid">
+    <div>
+      <span class="eyebrow">Web design · custom applications · AI tools · growth analytics</span>
+      <h1>Websites &amp; custom applications <span>built to win more business.</span></h1>
+      <p class="location">Augusta &amp; Waynesboro, Georgia · Local and remote engineering</p>
+      <p class="lead"><strong>KOVA Web Design &amp; Application Development</strong> pairs sharp, modern web design with custom business software—instant quote calculators, 24/7 AI receptionist integrations, client portals, booking systems, and workflow automation.</p>
+      <div class="actions"><a class="btn btnBlue" href="#quote">Request a Free Homepage Preview <b>›</b></a><a class="btn btnLine" href="#playground">Test Interactive Demos</a></div>
+      <div class="proof">
+        <div><b>Web + Apps</b><span>Full-stack design and logic</span></div>
+        <div><b>Clear Pricing</b><span>Written scope before kickoff</span></div>
+        <div><b>Local + Remote</b><span>CSRA and beyond</span></div>
+      </div>
+    </div>
+    <div class="heroVisual" aria-label="KOVA digital product preview">
+      <div class="visualTop"><span>KOVA / DIGITAL DELIVERY</span><span>FEATURE PREVIEW</span></div>
+      <div class="previewWindow">
+        <div class="previewRow"><small>01 · WEB DESIGN</small><strong>Brand and conversion experience</strong><span>Responsive pages · service structure · local search foundations</span></div>
+        <div class="previewRow"><small>02 · APPLICATION DEVELOPMENT</small><strong>Interactive business workflows</strong><span>Quote engines · portals · booking · custom logic</span></div>
+        <div class="previewRow"><small>03 · AI RECEPTIONIST</small><strong>Help customers take the next step</strong><span>FAQs · appointment requests · callback routing</span></div>
+        <div class="previewRow"><small>04 · CARE &amp; GROWTH</small><strong>Keep the experience current</strong><span>Site maintenance · page refreshes · regional analytics</span></div>
+      </div>
+      <div class="visualBottom"><span><i class="liveDot"></i>HUMAN-REVIEWED DELIVERY</span><span>KOVA · CSRA + REMOTE</span></div>
+    </div>
+  </div>
+</section>
 
-    const sizeSlider = document.getElementById("projectSize");
-    const tierSelect = document.getElementById("serviceTier");
-    function updateEstimate() {
-      const size = Number(sizeSlider.value);
-      const multiplier = Number(tierSelect.value);
-      const base = size * 3.52 * multiplier;
-      const low = Math.round(base / 20) * 20;
-      const high = Math.round((base * 1.18) / 20) * 20;
-      document.getElementById("sizeValue").textContent = size.toLocaleString() + " sq ft";
-      document.getElementById("estimateValue").textContent = "$" + low.toLocaleString() + " – $" + high.toLocaleString();
-    }
-    sizeSlider.addEventListener("input", updateEstimate);
-    tierSelect.addEventListener("change", updateEstimate);
-    updateEstimate();
+<div class="trustStrip"><div class="wrap trustInner">
+  <div class="trustItem"><b>WEB DESIGN</b><span>Brand authority and conversion</span></div><div class="trustItem"><b>APPLICATIONS</b><span>Tools that move work forward</span></div><div class="trustItem"><b>AI INTEGRATION</b><span>Answers, scheduling, call routing</span></div><div class="trustItem"><b>ONGOING CARE</b><span>Maintenance and page growth</span></div>
+</div></div>
 
-    const demoReplies = {
-      area: ["SERVICE AREA PREVIEW", "KOVA works with businesses in the CSRA—including Augusta, Waynesboro, Evans, and Grovetown—and can discuss remote projects. Share your city and project to confirm fit."],
-      booking: ["APPOINTMENT REQUEST PREVIEW", "I can collect your preferred day, time, name, and contact details. A live setup would check an approved calendar before confirming an appointment."],
-      callback: ["CALLBACK REQUEST PREVIEW", "I can collect your name, number, and reason for calling. A live setup can route the request to your team or an approved voice provider."]
-    };
-    document.querySelectorAll("[data-demo]").forEach(function(button) {
-      button.addEventListener("click", function() {
-        const reply = demoReplies[button.dataset.demo];
-        document.querySelector("#assistantResponse b").textContent = reply[0];
-        document.querySelector("#assistantResponse p").textContent = reply[1];
-      });
+<section class="section sectionLight" id="services">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Two disciplines · one partner</span><h2>High-converting web design meets custom application development.</h2><p>Most agencies focus on static pages. Many software shops overlook visual design and local visibility. KOVA brings both together so your website can attract attention and help run your business.</p></div>
+    <div class="splitFeature">
+      <article class="featurePanel"><span class="num">PILLAR 01 · WEB DESIGN</span><h3>Conversion &amp; brand authority.</h3><p>Modern websites built to make your company look credible, explain your services clearly, and make it easy for customers to call, book, or request a quote.</p><div class="miniLine"><span>MOBILE-FIRST</span><span>LOCAL SEO FOUNDATION</span><span>LEAD FORMS</span></div></article>
+      <article class="featurePanel coralGlow"><span class="num">PILLAR 02 · APPLICATION DEVELOPMENT</span><h3>Custom logic &amp; automation.</h3><p>Turn a passive site into a working business application with calculators, booking engines, customer portals, dashboards, and AI assistants shaped around your workflow.</p><div class="miniLine"><span>QUOTE ENGINES</span><span>CLIENT PORTALS</span><span>AI WORKFLOWS</span></div></article>
+    </div>
+    <div class="grid4" style="margin-top:17px">
+      <article class="card"><span class="num">01 · PRESENCE</span><h3>Business websites</h3><p>Responsive pages, service descriptions, click-to-call actions, inquiry forms, and clear calls to action.</p></article>
+      <article class="card mint"><span class="num">02 · CONVERSION</span><h3>Quote calculators</h3><p>Interactive estimates, project configurators, option selectors, and guided requests.</p></article>
+      <article class="card coral"><span class="num">03 · OPERATIONS</span><h3>Client portals</h3><p>Customer intake, account workflows, status dashboards, and scoped API integrations.</p></article>
+      <article class="card"><span class="num">04 · AUTOMATION</span><h3>AI receptionist</h3><p>Business FAQs, appointment requests, callback capture, and voice-service integrations.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section sectionBlue" id="industries">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Who we build for</span><h2>Built for fintech founders and small-business operators.</h2><p>Turn complex services into clear digital experiences that help customers understand your offer, take the next step, and reach the right person.</p></div>
+    <div class="grid3">
+      <article class="card"><span class="num">01 · FINTECH STARTUPS</span><h3>Fintech &amp; payments</h3><p>Product websites, onboarding paths, pricing explainers, calculators, and lead capture for small fintech and payment-technology businesses.</p></article>
+      <article class="card mint"><span class="num">02 · FINANCIAL SERVICES</span><h3>Financial-service businesses</h3><p>Modern websites and client inquiry experiences for bookkeeping, tax, advisory, and other financial-service providers.</p></article>
+      <article class="card coral"><span class="num">03 · LOCAL &amp; GROWING</span><h3>Small businesses</h3><p>Service sites, quote tools, booking flows, customer intake, and follow-up experiences for contractors and professional services.</p></article>
+    </div>
+    <p class="fine" style="margin-top:16px">KOVA provides website and application engineering—not banking, lending, investment, payment-processing, legal, or regulatory-compliance services. Regulated-data workflows and payment integrations require separate security, privacy, vendor, and contractual review. Payment credentials should be collected only by approved payment providers.</p>
+  </div>
+</section>
+
+<section class="section sectionLight" id="work">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Portfolio concepts &amp; selected engineering</span><h2>See how a website can become a working business tool.</h2><p>These are illustrative showcase concepts, not claims of completed customer engagements or verified client outcomes.</p></div>
+    <div class="grid3">
+      <article class="card showcaseCard"><div class="showcaseArt"><small>WEB + QUOTE APP · CONCEPT</small><strong>SAVANNAH RIVER ROOFING</strong></div><div class="showcaseCopy"><h3>Contractor website + quote calculator</h3><p>A service website paired with an interactive project-area estimator and a structured estimate request.</p><span>DESIGN · ESTIMATE LOGIC · LEAD CAPTURE</span></div></article>
+      <article class="card showcaseCard"><div class="showcaseArt coralArt"><small>WEB + AI BOOKING · CONCEPT</small><strong>AUGUSTA PREMIER DENTAL</strong></div><div class="showcaseCopy"><h3>Clinic website + receptionist flow</h3><p>A patient-facing site concept with service FAQs, appointment requests, and a human handoff path.</p><span>INFORMATION · BOOKING · CALLBACKS</span></div></article>
+      <article class="card showcaseCard"><div class="showcaseArt"><small>WEB + CLIENT PORTAL · CONCEPT</small><strong>CSRA WEALTH &amp; TAX</strong></div><div class="showcaseCopy"><h3>Financial site + client intake</h3><p>An executive web presence paired with an inquiry and onboarding experience for advisory consultations.</p><span>BRAND · INTAKE · CLIENT WORKFLOWS</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section sectionBlue" id="playground">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Interactive application demo</span><h2>Test the tools KOVA can build into your website.</h2><p>Try a sample configurator and scripted AI receptionist. These previews are interactive examples—not live service quotes, a connected calendar, live AI, or a telephone service.</p></div>
+    <div class="demoShell">
+      <div class="demoHeader"><strong>Custom Quote Calculator App</strong><span class="demoTag">INTERACTIVE DEMO</span></div>
+      <div class="demoGrid">
+        <div>
+          <div class="control"><label for="sqftSlider">Project area <output id="sqftDisplay">2,200 sq ft</output></label><input id="sqftSlider" type="range" min="800" max="5000" step="100" value="2200"></div>
+          <div class="control"><label for="tierSelect">Service tier</label><select id="tierSelect"><option value="1">Standard</option><option value="1.25" selected>Enhanced</option><option value="1.55">Premium</option></select></div>
+          <p class="fine">Illustrative estimate logic only. Actual estimate rules depend on the client's services, pricing, and project requirements.</p>
+        </div>
+        <div class="resultBox"><small>INSTANT CUSTOMER ESTIMATE · SAMPLE</small><strong id="estimateRange">$9,680 – $11,422</strong><p>This demo shows how a calculator can turn visitor choices into a useful starting estimate and project inquiry.</p></div>
+      </div>
+    </div>
+
+    <div class="assistantLayout" style="margin-top:22px">
+      <div class="assistantIntro">
+        <div class="sectionHead" style="margin:0"><span class="eyebrow">24/7 AI receptionist integration</span><h2 style="font-size:32px">Answer questions. Request appointments. Route calls.</h2><p>A configured assistant can use business-approved information to answer common questions, collect appointment preferences, and direct customers to a person when needed.</p></div>
+        <article class="card"><span class="num">01 · ANSWER</span><h3>Frequently asked questions</h3><p>Services, hours, locations, pricing guidance, and the next best action.</p></article>
+        <article class="card mint"><span class="num">02 · SCHEDULE</span><h3>Appointment requests</h3><p>Collect preferred dates and details, then check an approved connected calendar before confirming.</p></article>
+        <article class="card coral"><span class="num">03 · CALL</span><h3>Callback and voice routing</h3><p>Capture callback details or connect to an approved telephony provider for routing and escalation.</p></article>
+      </div>
+      <div class="assistantBox">
+        <div class="assistantBar"><span><i class="liveDot"></i>KOVA ASSISTANT · CONCEPT PREVIEW</span><span>NOT LIVE</span></div>
+        <div class="chat"><b>ASSISTANT</b><p>Hi! I can answer questions about the business, help start an appointment request, or collect a callback request. What would you like to do?</p></div>
+        <div class="choices"><button type="button" data-ai="area">Do you serve my area?</button><button type="button" data-ai="book">Request an appointment</button><button type="button" data-ai="call">Ask for a callback</button></div>
+        <div class="chat reply" id="aiResponseBox"><b id="aiResponseTitle">PREVIEW RESPONSE</b><p id="aiResponseText">Choose one of the sample questions to see how a website assistant could respond.</p></div>
+        <p class="fine" style="color:#a8b9cf">This is a scripted browser preview. It does not contact customers, check calendar availability, place calls, or connect to a live AI model.</p>
+        <a class="btn btnLine" href="#quote">Discuss an AI Receptionist ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sectionDark" id="growth-care">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Ongoing care &amp; growth included</span><h2>A site that evolves with your business.</h2><p>Keep your site maintained and give new services, locations, and customer journeys room to grow—without treating every routine page adjustment as a separate redesign project.</p></div>
+    <div class="grid4">
+      <article class="card dark"><span class="num">01 · SITE MAINTENANCE</span><h3>Speed, security &amp; edits</h3><p>Routine site care, hosting coordination, uptime checks, and agreed content updates.</p></article>
+      <article class="card dark mint"><span class="num">02 · $0 PAGE REFRESH</span><h3>Refresh existing pages</h3><p>Active Growth &amp; Care members receive one standard page refresh per membership month at no additional design/build fee.</p></article>
+      <article class="card dark coral"><span class="num">03 · $0 PAGE EXPANSION</span><h3>Add a standard page</h3><p>Use the monthly page benefit for one new standard service or location page instead of a refresh.</p></article>
+      <article class="card dark"><span class="num">04 · REGIONAL ANALYTICS</span><h3>Lead and page insights</h3><p>Review page activity, inquiry sources, and regional interest using an agreed analytics setup.</p></article>
+    </div>
+
+    <div class="careBand">
+      <div><span class="demoTag">OPTIONAL ONGOING MEMBERSHIP · FIRST 30 DAYS INCLUDED</span><h3>KOVA Growth &amp; Care Plan</h3><p>$0 additional design/build fee for up to one standard page refresh OR one new standard service/location page per membership month. Also includes routine site care and a monthly regional/page growth summary. Custom applications, major redesigns, premium integrations, paid third-party services, and additional page work are scoped separately.</p></div>
+      <div><div class="carePrice">$129/mo<small>after the first 30 days</small></div><a class="btn btnBlue" href="#quote" style="margin-top:15px">Add Growth &amp; Care ›</a></div>
+    </div>
+
+    <div class="analytics" style="margin-top:22px">
+      <div class="demoHeader"><div><span class="demoTag">REGIONAL &amp; PAGE GROWTH TRACKER</span><strong style="display:block;margin-top:10px">Sample analytics dashboard</strong></div><span style="color:#a8b9cf;font-size:10px">SIMULATED DATA · NOT CLIENT RESULTS</span></div>
+      <div class="demoGrid">
+        <div>
+          <div class="tabs"><button class="tab active" data-analytics="contractor">Contractor</button><button class="tab" data-analytics="clinic">Clinic</button><button class="tab" data-analytics="advisory">Advisory</button></div>
+          <div class="metricGrid"><div class="metric"><b id="statGrowth">—</b><span>Sample lead trend</span></div><div class="metric"><b id="statConv">—</b><span>Sample conversion</span></div><div class="metric"><b id="statTopPage">—</b><span>Top sample page</span></div></div>
+          <p id="analyticsInsight" class="fine" style="color:#b2c2d7">Choose a sample business category to view illustrative dashboard content.</p>
+        </div>
+        <div class="bars" id="regionBars" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sectionLight" id="pricing">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Transparent packages</span><h2>Clear starting prices. No surprise scope.</h2><p>Choose a starting point. Final deliverables, schedule, content, hosting, and integrations are confirmed in a written proposal before work begins.</p></div>
+    <div class="grid3 packages">
+      <article class="card"><span class="num">TIER 01 · STARTER WEB DESIGN</span><h3>Starter Website</h3><div class="price">$1,200</div><div class="priceNote">Includes first 30 days of Growth &amp; Care</div><ul class="features"><li>Up to 5 custom, mobile-ready pages</li><li>Click-to-call and lead inquiry form</li><li>Augusta and Waynesboro local SEO foundation</li><li>Target launch: 5–7 business days after content approval</li></ul><a class="btn btnBlue" href="#quote" data-package="Starter Web Design">Select Starter ›</a></article>
+      <article class="card mint popular"><span class="popularBadge">MOST POPULAR</span><span class="num">TIER 02 · WEB + QUOTE APP</span><h3>Website + Quote App</h3><div class="price">$2,200</div><div class="priceNote">Includes first 30 days of Growth &amp; Care</div><ul class="features"><li>Everything in Starter</li><li>Custom interactive quote and pricing app</li><li>Booking or lead-alert workflow scope</li><li>Target launch: 7–10 business days after approvals</li></ul><a class="btn btnBlue" href="#quote" data-package="Web + Quote App">Select Web + Quote App ›</a></article>
+      <article class="card coral"><span class="num">TIER 03 · CUSTOM APPLICATION</span><h3>Custom Web Application</h3><div class="price">$3,500+</div><div class="priceNote">Includes first 30 days of Growth &amp; Care</div><ul class="features"><li>Custom client portals, dashboards, and workflows</li><li>AI receptionist integration scope</li><li>CRM, payment-provider, and API integrations</li><li>Typical target: 2–4 weeks, confirmed after discovery</li></ul><a class="btn btnBlue" href="#quote" data-package="Custom Application">Scope Custom App ›</a></article>
+    </div>
+    <p class="fine" style="margin-top:17px">Proposed payment structure: 50% deposit to begin and 50% at launch after approval, subject to the final written agreement. Domain registration, paid third-party subscriptions, provider usage, taxes, and work outside the agreed scope are not included unless stated.</p>
+  </div>
+</section>
+
+<section class="section sectionBlue" id="quote">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Zero-obligation first step · Augusta, Waynesboro &amp; remote</span><h2>Get a free custom homepage preview.</h2><p>Tell us your business name and what you are looking to build. KOVA will review your request and confirm whether a 48-hour homepage preview is available before you commit to a paid build.</p></div>
+    <div class="formWrap">
+      <form id="inquiryForm">
+        <div class="formGrid">
+          <div class="field"><label for="name">Your name *</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Name"></div>
+          <div class="field"><label for="business">Business name and city *</label><input id="business" name="business" type="text" maxlength="160" required placeholder="Business · City"></div>
+          <div class="field"><label for="email">Business email *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@business.com"></div>
+          <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Best callback number"></div>
+          <div class="field full"><label for="interest">What are you interested in? *</label><select id="interest" name="interest" required><option value="">Choose a project type</option><option>Free Homepage Preview + Starter Web Design ($1,200)</option><option>Web Design + Interactive Quote App ($2,200)</option><option>Custom Web Application / Portal / AI Receptionist ($3,500+)</option><option>Website Redesign + Growth &amp; Care Plan</option></select></div>
+          <div class="field full"><label for="details">What should the site or application do?</label><textarea id="details" name="details" maxlength="3000" placeholder="Tell us about your business, customers, and what you want to build."></textarea></div>
+        </div>
+        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="actions" style="margin-bottom:0"><button class="btn btnBlue" type="submit">Send My Free Preview Request ›</button><a class="btn" style="border-color:#b6c8dc;color:#24405f" href="mailto:daemonengineeringsolutions@gmail.com?subject=KOVA%20Web%20Project%20Inquiry">Email KOVA Directly</a></div>
+        <p id="formStatus" class="formStatus" role="status" aria-live="polite"></p>
+        <p class="fine">Requests are submitted to the Daemon Engineering Solutions inquiry endpoint and stored in its inquiry queue. Email notifications depend on notification credentials being enabled. Do not submit passwords, card details, or confidential production information.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section sectionLight faq" id="faq">
+  <div class="wrap">
+    <div class="sectionHead"><span class="eyebrow">Frequently asked questions</span><h2>Before we start.</h2></div>
+    <details><summary>Where does KOVA work?</summary><p>KOVA serves Waynesboro, Augusta, Evans, Grovetown, the CSRA, and remote clients. Location and project fit are confirmed during discovery.</p></details>
+    <details><summary>Are the package prices final?</summary><p>They are starting prices. Final scope, deliverables, schedule, hosting, integrations, and payment milestones are documented in a written proposal.</p></details>
+    <details><summary>Is the AI receptionist demo live?</summary><p>No. The visible demo is scripted. A live assistant requires a selected AI, calendar, CRM, and/or telephony provider, approved content, configuration, and testing.</p></details>
+    <details><summary>Can KOVA build fintech or regulated-data applications?</summary><p>KOVA can scope websites and applications for financial-service businesses. Regulated-data and payment workflows require a separate security, privacy, vendor, and contractual review. KOVA does not provide banking, investment, lending, legal, or compliance services.</p></details>
+    <details><summary>Who owns the website and application code?</summary><p>Ownership, source-code handoff, hosting, and third-party licenses are stated in the project agreement so both sides know what is included.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footerGrid">
+    <a class="brand" href="#top" aria-label="KOVA Web Design and Application Development">
+      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M10 30V10H30M10 70V90H30" stroke="#0066FF" stroke-width="5"/><path d="M70 10H90V30M70 90H90V70" stroke="#F43F5E" stroke-width="5"/><polygon points="24,18 39,18 39,82 24,82" fill="#2563EB"/><polygon points="39,47 64,18 81,18 52,50" fill="#38BDF8"/><polygon points="44,45 55,45 81,82 63,82" fill="#0066FF"/></svg>
+      <span><span class="brandName">KOVA</span><span class="brandSub">Web Design &amp; Application Development</span></span>
+    </a>
+    <div class="footerRight"><span>Waynesboro · Augusta · CSRA · Remote</span><a href="https://daemon-engineering-solutions.lebarionellison.workers.dev/">Daemon Engineering Solutions ↗</a><a href="mailto:daemonengineeringsolutions@gmail.com">Contact KOVA ↗</a></div>
+    <div style="flex-basis:100%;text-align:center;color:#788ba5;font-size:10px">© <span id="year"></span> KOVA Web Design &amp; Application Development · A Daemon Engineering Solutions company</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Interactive sample quote calculator
+const slider = document.getElementById("sqftSlider");
+const tier = document.getElementById("tierSelect");
+function updateEstimate() {
+  const size = Number(slider.value);
+  const multiplier = Number(tier.value);
+  const base = size * 3.52 * multiplier;
+  const low = Math.round(base / 20) * 20;
+  const high = Math.round((base * 1.18) / 20) * 20;
+  document.getElementById("sqftDisplay").textContent = size.toLocaleString() + " sq ft";
+  document.getElementById("estimateRange").textContent = "$" + low.toLocaleString() + " – $" + high.toLocaleString();
+}
+slider.addEventListener("input", updateEstimate);
+tier.addEventListener("change", updateEstimate);
+updateEstimate();
+
+// Scripted AI receptionist preview — no external AI call
+const aiExamples = {
+  area: ["SERVICE AREA RESPONSE", "KOVA works with businesses in Augusta, Waynesboro, Evans, Grovetown, the CSRA, and remotely. Share your location and project details so the team can confirm fit."],
+  book: ["APPOINTMENT REQUEST RESPONSE", "I can collect your preferred day, time, name, and contact details. A live setup would check the connected calendar before confirming availability."],
+  call: ["CALLBACK RESPONSE", "I can collect your name, phone number, and reason for calling. A live setup can route your request to the team or a configured voice provider."]
+};
+document.querySelectorAll("[data-ai]").forEach(button => {
+  button.addEventListener("click", () => {
+    const response = aiExamples[button.dataset.ai];
+    document.getElementById("aiResponseTitle").textContent = response[0];
+    document.getElementById("aiResponseText").textContent = response[1];
+    document.getElementById("aiResponseBox").hidden = false;
+  });
+});
+
+// Regional analytics demo uses explicitly simulated values
+const analyticsData = {
+  contractor: {growth:"Sample",conversion:"Sample",page:"/roof-quote",insight:"Illustrative contractor dashboard: example regions and page labels only; no real customer performance is represented.",regions:[["Augusta, GA",42],["Waynesboro, GA",31],["Evans & Grovetown, GA",19],["North Augusta / CSRA",8]]},
+  clinic: {growth:"Sample",conversion:"Sample",page:"/appointments",insight:"Illustrative clinic dashboard: example regions and page labels only; no real appointment or conversion results are represented.",regions:[["Evans & Martinez, GA",38],["Augusta, GA",31],["Waynesboro / Burke County",20],["Aiken area",11]]},
+  advisory: {growth:"Sample",conversion:"Sample",page:"/consultation",insight:"Illustrative advisory dashboard: example regions and page labels only; no real customer performance is represented.",regions:[["Augusta, GA",39],["Evans, GA",27],["Waynesboro, GA",18],["Remote",16]]}
+};
+function setAnalytics(key) {
+  const data = analyticsData[key];
+  document.getElementById("statGrowth").textContent = data.growth;
+  document.getElementById("statConv").textContent = data.conversion;
+  document.getElementById("statTopPage").textContent = data.page;
+  document.getElementById("analyticsInsight").textContent = data.insight;
+  document.getElementById("regionBars").innerHTML = data.regions.map(([name,pct]) =>
+    '<div><div class="barLabel"><span>' + name + '</span><span>' + pct + '%</span></div><div class="barTrack"><div class="barFill" style="width:' + pct + '%"></div></div></div>'
+  ).join("");
+  document.querySelectorAll("[data-analytics]").forEach(button => button.classList.toggle("active", button.dataset.analytics === key));
+}
+document.querySelectorAll("[data-analytics]").forEach(button => button.addEventListener("click", () => setAnalytics(button.dataset.analytics)));
+setAnalytics("contractor");
+
+// Select a package from pricing cards and carry the choice into the inquiry form
+const packageMap = {
+  "Starter Web Design": "Free Homepage Preview + Starter Web Design ($1,200)",
+  "Web + Quote App": "Web Design + Interactive Quote App ($2,200)",
+  "Custom Application": "Custom Web Application / Portal / AI Receptionist ($3,500+)"
+};
+document.querySelectorAll("[data-package]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById("interest").value = packageMap[button.dataset.package];
+  });
+});
+
+// Live KOVA inquiry submission through the Daemon Engineering Worker
+document.getElementById("inquiryForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const submit = form.querySelector('button[type="submit"]');
+  const status = document.getElementById("formStatus");
+  const original = submit.textContent;
+  const payload = {
+    name: document.getElementById("name").value.trim(),
+    business: document.getElementById("business").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    packageChoice: document.getElementById("interest").value,
+    details: document.getElementById("details").value.trim(),
+    website: document.getElementById("website").value.trim()
+  };
+  submit.disabled = true;
+  submit.textContent = "Sending Request...";
+  status.textContent = "Submitting your inquiry securely...";
+  try {
+    const response = await fetch("/api/inquire", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
     });
-
-    const analytics = {
-      contractor: {growth:"+28%",conversion:"14.2%",page:"/quote",insight:"Sample insight: a dedicated local service page can help organize traffic and quote inquiries.",regions:[["Augusta, GA",42],["Waynesboro, GA",31],["Evans & Grovetown, GA",27]]},
-      clinic: {growth:"+19%",conversion:"11.6%",page:"/appointments",insight:"Sample insight: a clear appointment-request path can make it easier for visitors to contact a business.",regions:[["Evans & Martinez, GA",38],["Augusta, GA",35],["Waynesboro & Burke County",27]]},
-      advisory: {growth:"+24%",conversion:"9.8%",page:"/consultation",insight:"Sample insight: a focused consultation page can guide visitors toward a qualified inquiry.",regions:[["Augusta, GA",39],["CSRA region",33],["Remote",28]]}
-    };
-    function setAnalytics(key) {
-      const data = analytics[key];
-      document.getElementById("metricGrowth").textContent = data.growth;
-      document.getElementById("metricConversion").textContent = data.conversion;
-      document.getElementById("metricPage").textContent = data.page;
-      document.getElementById("analyticsInsight").textContent = data.insight;
-      document.getElementById("regionBars").innerHTML = data.regions.map(function(region) {
-        return '<div><div class="bar-label"><span>' + region[0] + '</span><span>' + region[1] + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + region[1] + '%"></div></div></div>';
-      }).join("");
-      document.querySelectorAll("[data-analytics]").forEach(function(button) {
-        button.classList.toggle("active", button.dataset.analytics === key);
-      });
-    }
-    document.querySelectorAll("[data-analytics]").forEach(function(button) {
-      button.addEventListener("click", function() { setAnalytics(button.dataset.analytics); });
-    });
-    setAnalytics("contractor");
-
-    const packageChoices = {"Starter Web Design":1,"Web + Quote App":2,"Custom Application":3};
-    document.querySelectorAll("[data-package]").forEach(function(button) {
-      button.addEventListener("click", function() {
-        document.getElementById("interest").selectedIndex = packageChoices[button.dataset.package] || 0;
-      });
-    });
-
-    document.getElementById("inquiryForm").addEventListener("submit", async function(event) {
-      event.preventDefault();
-      const form = event.currentTarget;
-      if (!form.reportValidity()) return;
-      const button = form.querySelector('button[type="submit"]');
-      const status = document.getElementById("formStatus");
-      const originalText = button.textContent;
-      const payload = {
-        name: document.getElementById("name").value.trim(),
-        business: document.getElementById("business").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        packageChoice: document.getElementById("interest").value,
-        details: document.getElementById("details").value.trim(),
-        website: document.getElementById("website").value.trim()
-      };
-      button.disabled = true;
-      button.textContent = "Sending Request...";
-      status.textContent = "Submitting your inquiry securely...";
-      try {
-        const response = await fetch("/api/inquire", {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || !result.ok || !result.stored) {
-          throw new Error(result.error || "Your request could not be saved. Please use the direct email link.");
-        }
-        status.textContent = result.email_sent
-          ? "Thank you. Your request has been saved and the studio notification was sent."
-          : "Thank you. Your request has been saved in the secure inquiry queue. Email notifications are not currently enabled.";
-        form.reset();
-      } catch (error) {
-        status.textContent = (error.message || "Submission failed.") + " You can also email daemonengineeringsolutions@gmail.com.";
-      } finally {
-        button.disabled = false;
-        button.textContent = originalText;
-      }
-    });
-  </script>
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok || !result.stored) throw new Error(result.error || "The request could not be saved.");
+    status.textContent = result.email_sent
+      ? "Thank you. Your inquiry has been saved and the studio notification was sent."
+      : "Thank you. Your inquiry has been saved in the studio inquiry queue. Email alerts are not enabled.";
+    form.reset();
+  } catch (error) {
+    status.textContent = (error.message || "Submission failed.") + " Please email daemonengineeringsolutions@gmail.com as an alternative.";
+  } finally {
+    submit.disabled = false;
+    submit.textContent = original;
+  }
+});
+</script>
 </body>
 </html>
