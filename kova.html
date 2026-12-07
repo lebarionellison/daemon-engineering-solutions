@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040B1A">
-  <meta name="description" content="KOVA Web Design & Application Development builds conversion-focused websites, custom business applications, AI receptionist experiences, booking systems, and client portals for fintech and small businesses.">
+  <meta name="description" content="KOVA Web Design & Application Development builds high-converting websites, custom business applications, quote calculators, AI receptionist integrations, booking workflows, and client portals for fintech startups and small businesses in Augusta, Waynesboro, the CSRA, and remote markets.">
   <meta name="author" content="Daemon Engineering Solutions">
-  <title>KOVA | Web Design &amp; Application Development</title>
+  <title>KOVA Web Design &amp; Application Development | Augusta, Waynesboro &amp; Remote</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23040B1A'/%3E%3Cpath d='M10 30V10H30M10 70V90H30' stroke='%230066FF' stroke-width='5' fill='none'/%3E%3Cpath d='M70 10H90V30M70 90H90V70' stroke='%23F43F5E' stroke-width='5' fill='none'/%3E%3Cpolygon points='24,18 39,18 39,82 24,82' fill='%232563EB'/%3E%3Cpolygon points='39,47 64,18 81,18 52,50' fill='%2338BDF8'/%3E%3Cpolygon points='44,45 55,45 81,82 63,82' fill='%230066FF'/%3E%3C/svg%3E">
   <style>
     :root{color-scheme:dark;--bg:#040B1A;--navy:#081633;--panel:#0C1E42;--line:#20385b;--text:#F8FAFC;--muted:#a7b5ca;--blue:#0066FF;--blue2:#0052CC;--cyan:#38BDF8;--mint:#4ADE80;--coral:#F43F5E}
@@ -283,7 +283,7 @@
           <article class="card"><span class="number">04 · REGIONAL ANALYTICS</span><h3>Understand lead sources</h3><p>Review page activity, inquiry sources, and regional interest with an agreed analytics setup.</p></article>
         </div>
         <div class="care">
-          <div><span class="tag">OPTIONAL MONTHLY MEMBERSHIP</span><h3 style="margin-top:13px">KOVA Growth &amp; Care Plan</h3><p class="muted">Includes routine site care and up to one standard page refresh or one new standard service/location page per month. Custom app work, major redesigns, paid third-party services, and additional content are scoped separately.</p><p class="fine">The first 30 days are included with a new build. Membership begins after the introductory period unless cancelled according to the service agreement.</p></div>
+          <div><span class="tag">OPTIONAL MONTHLY MEMBERSHIP</span><h3 style="margin-top:13px">KOVA Growth &amp; Care Plan</h3><p class="muted">Includes routine site care plus either one standard page refresh or one new standard service/location page per membership month at $0 additional design/build fee. Custom application work, major redesigns, premium integrations, paid third-party services, and additional page work are scoped and priced separately.</p><p class="fine">The first 30 days are included with a new build. After that, the plan is $129/month. The $0 page refresh/expansion benefit is limited to one standard item per membership month, as defined in the service agreement.</p></div>
           <div><div class="care-price">$129/mo</div><span class="muted">after the first 30 days</span><p style="margin-top:13px"><a class="btn btn-primary" href="#quote">Add Growth &amp; Care ›</a></p></div>
         </div>
         <div class="panel" style="margin-top:20px">
@@ -319,15 +319,17 @@
         <div class="panel mint-border">
           <form id="inquiryForm">
             <div class="form-grid">
-              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required placeholder="Name"></div>
-              <div class="field"><label for="business">Business name and city</label><input id="business" name="business" type="text" required placeholder="Business · City"></div>
-              <div class="field"><label for="contact">Email or phone</label><input id="contact" name="contact" type="text" required placeholder="How should we contact you?"></div>
-              <div class="field"><label for="interest">What do you need?</label><select id="interest" name="interest" required><option value="">Choose a project type</option><option>Free Homepage Preview + Starter Website ($1,200)</option><option>Website + Interactive Quote App ($2,200)</option><option>Custom Application / Portal / AI Receptionist ($3,500+)</option><option>Website Redesign + Growth &amp; Care Plan</option></select></div>
-              <div class="field full"><label for="details">Project goals (optional)</label><textarea id="details" name="details" placeholder="Tell us about your business, customers, and what you want the site or app to do."></textarea></div>
+              <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Name"></div>
+              <div class="field"><label for="business">Business name and city</label><input id="business" name="business" type="text" maxlength="160" required placeholder="Business · City"></div>
+              <div class="field"><label for="email">Business email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@business.com"></div>
+              <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Best callback number"></div>
+              <div class="field full"><label for="interest">What do you need?</label><select id="interest" name="interest" required><option value="">Choose a project type</option><option>Free Homepage Preview + Starter Website ($1,200)</option><option>Website + Interactive Quote App ($2,200)</option><option>Custom Application / Portal / AI Receptionist ($3,500+)</option><option>Website Redesign + Growth &amp; Care Plan</option></select></div>
+              <div class="field full"><label for="details">Project goals (optional)</label><textarea id="details" name="details" maxlength="3000" placeholder="Tell us about your business, customers, and what you want the site or app to do."></textarea></div>
             </div>
-            <div class="actions" style="margin-bottom:0"><button class="btn btn-primary" type="submit">Prepare My Free Preview Request ›</button><a class="btn btn-outline" href="mailto:daemonengineeringsolutions@gmail.com?subject=KOVA%20Web%20Project%20Inquiry">Email KOVA Directly</a></div>
+            <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="actions" style="margin-bottom:0"><button class="btn btn-primary" type="submit">Send My Free Preview Request ›</button><a class="btn btn-outline" href="mailto:daemonengineeringsolutions@gmail.com?subject=KOVA%20Web%20Project%20Inquiry">Email KOVA Directly</a></div>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-            <p class="fine">Submitting prepares a prefilled email in your email application. Your request is not sent until you review and send that email. Contact: daemonengineeringsolutions@gmail.com.</p>
+            <p class="fine">Your request is sent to the Daemon Engineering Solutions inquiry endpoint and stored in its inquiry queue. Email alerts depend on notification configuration. Contact: daemonengineeringsolutions@gmail.com.</p>
           </form>
         </div>
       </div>
@@ -347,10 +349,20 @@
 
   <footer>
     <div class="container foot">
-      <span>© <span id="year"></span> <strong>KOVA Web Design &amp; Application Development</strong></span>
+      <a class="brand" href="#top" aria-label="KOVA Web Design and Application Development">
+        <svg viewBox="0 0 100 100" fill="none" width="36" height="36" role="img" aria-hidden="true">
+          <path d="M10 30V10H30M10 70V90H30" stroke="#0066FF" stroke-width="5" stroke-linecap="square"/>
+          <path d="M70 10H90V30M70 90H90V70" stroke="#F43F5E" stroke-width="5" stroke-linecap="square"/>
+          <polygon points="24,18 39,18 39,82 24,82" fill="#2563EB"/>
+          <polygon points="39,47 64,18 81,18 52,50" fill="#38BDF8"/>
+          <polygon points="44,45 55,45 81,82 63,82" fill="#0066FF"/>
+        </svg>
+        <span><span class="brand-name">KOVA</span><span class="brand-sub">Web Design &amp; Application Development</span></span>
+      </a>
       <span>Waynesboro · Augusta · CSRA · Remote</span>
       <span>A Daemon Engineering Solutions company</span>
       <a href="mailto:daemonengineeringsolutions@gmail.com">Contact KOVA ↗</a>
+      <small class="fine" style="flex-basis:100%;text-align:center">© <span id="year"></span> KOVA Web Design &amp; Application Development. All rights reserved.</small>
     </div>
   </footer>
 
@@ -415,24 +427,45 @@
       });
     });
 
-    document.getElementById("inquiryForm").addEventListener("submit", function(event) {
+    document.getElementById("inquiryForm").addEventListener("submit", async function(event) {
       event.preventDefault();
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
-      const name = document.getElementById("name").value.trim();
-      const business = document.getElementById("business").value.trim();
-      const contact = document.getElementById("contact").value.trim();
-      const interest = document.getElementById("interest").value;
-      const details = document.getElementById("details").value.trim();
-      const subject = encodeURIComponent("KOVA Project Inquiry — " + business);
-      const body = encodeURIComponent(
-        "Hello KOVA,\n\nI would like to request a free homepage preview.\n\nName: " + name +
-        "\nBusiness and city: " + business + "\nContact: " + contact +
-        "\nProject type: " + interest + "\n\nProject goals:\n" + (details || "Not provided") +
-        "\n\nPlease let me know the next steps.\n"
-      );
-      document.getElementById("formStatus").textContent = "Your email application should open with the request. Review the message and press Send to submit it.";
-      window.location.href = "mailto:daemonengineeringsolutions@gmail.com?subject=" + subject + "&body=" + body;
+      const button = form.querySelector('button[type="submit"]');
+      const status = document.getElementById("formStatus");
+      const originalText = button.textContent;
+      const payload = {
+        name: document.getElementById("name").value.trim(),
+        business: document.getElementById("business").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        packageChoice: document.getElementById("interest").value,
+        details: document.getElementById("details").value.trim(),
+        website: document.getElementById("website").value.trim()
+      };
+      button.disabled = true;
+      button.textContent = "Sending Request...";
+      status.textContent = "Submitting your inquiry securely...";
+      try {
+        const response = await fetch("/api/inquire", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok || !result.stored) {
+          throw new Error(result.error || "Your request could not be saved. Please use the direct email link.");
+        }
+        status.textContent = result.email_sent
+          ? "Thank you. Your request has been saved and the studio notification was sent."
+          : "Thank you. Your request has been saved in the secure inquiry queue. Email notifications are not currently enabled.";
+        form.reset();
+      } catch (error) {
+        status.textContent = (error.message || "Submission failed.") + " You can also email daemonengineeringsolutions@gmail.com.";
+      } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
     });
   </script>
 </body>
