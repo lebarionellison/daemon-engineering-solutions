@@ -1,4 +1,4 @@
-// DAEMON Engineering Solutions — Cloudflare Worker
+// AETHERIS — Cloudflare Worker
 // Public lead intake is stored in D1. Admin access uses a signed, HttpOnly session cookie.
 const SESSION_SECONDS = 12 * 60 * 60;
 
@@ -10,17 +10,19 @@ export default {
     if ((path === "/kova" || path === "/kova/") && request.method === "GET") {
       return env.ASSETS.fetch(new Request(new URL("/kova.html", request.url), request));
     }
-    if ((path === "/daemon-ace" || path === "/daemon-ace/") && request.method === "GET") {
-      return env.ASSETS.fetch(new Request(new URL("/daemon-ace.html", request.url), request));
+    // AETHERIS platform engines
+    if (["/aeon", "/aeon/"].includes(path) && request.method === "GET") {
+      return env.ASSETS.fetch(new Request(new URL("/aeon.html", request.url), request));
     }
-    if ((path === "/research-university" || path === "/research-university/") && request.method === "GET") {
-      return env.ASSETS.fetch(new Request(new URL("/research-university.html", request.url), request));
+    if (["/aegis", "/aegis/"].includes(path) && request.method === "GET") {
+      return env.ASSETS.fetch(new Request(new URL("/aegis.html", request.url), request));
     }
-    if ((path === "/daemon-global-edge" || path === "/daemon-global-edge/") && request.method === "GET") {
-      return env.ASSETS.fetch(new Request(new URL("/daemon-global-edge.html", request.url), request));
+    if (["/aevum", "/aevum/"].includes(path) && request.method === "GET") {
+      return env.ASSETS.fetch(new Request(new URL("/aevum.html", request.url), request));
     }
-    if ((path === "/field-tech" || path === "/field-tech/") && request.method === "GET") {
-      return env.ASSETS.fetch(new Request(new URL("/field-tech.html", request.url), request));
+    // Retired Daemon-branded landing routes now resolve to the AETHERIS platform.
+    if (["/daemon-ace", "/daemon-ace/", "/research-university", "/research-university/", "/daemon-global-edge", "/daemon-global-edge/", "/field-tech", "/field-tech/"].includes(path) && request.method === "GET") {
+      return Response.redirect(new URL("/", request.url), 301);
     }
     if ((path === "/daemon-care" || path === "/daemon-care/" || path === "/daemon-care.html") && request.method === "GET") {
       return Response.redirect(new URL("/field-tech", request.url), 301);
