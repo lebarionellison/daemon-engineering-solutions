@@ -1,9 +1,15 @@
-# Daemon Engineering Solutions
+# AETHERIS
 
-Company website and DAEMON ACE flagship platform.
+AETHERIS company website and enterprise control-plane platform.
 
-**Parent company:** Daemon Engineering Solutions  
-**Flagship product:** DAEMON ACE  
+**Company:** AETHERIS  
+**Platform engines:** AEON · AEGIS · AEVUM  
+**Retained business line:** KOVA Web Design & Application Development  
+**Website:** https://daemon-engineering-solutions.lebarionellison.workers.dev
+
+The public company identity and homepage have been rebranded to AETHERIS. Older DAEMON ACE engineering, CLI, payment and migration notes below are retained as historical implementation records and are not the current public product positioning.
+
+
 
 ## DAEMON ACE commercialization focus (December 2026)
 
