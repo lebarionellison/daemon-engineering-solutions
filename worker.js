@@ -50,6 +50,8 @@ export default {
         email_notifications: Boolean(env.RESEND_API_KEY && env.RESEND_FROM) ? "configured" : "disabled"
       });
     }
+    if (path === "/api/aegis-check" && request.method === "POST") return evaluateAegisPrompt(request);
+    if (path === "/api/preflight-simulator" && request.method === "POST") return runAetherisScenario(request);
     if (path === "/api/preflight" && request.method === "POST") return createPreflight(request, env);
     if (path === "/api/baselines" && request.method === "POST") return createBaseline(request, env);
     if (path.startsWith("/api/baselines/") && request.method === "GET") return getBaseline(request, env, path);
@@ -105,6 +107,124 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
+
+
+// AETHERIS GOVERNED EVALUATION APIs.
+// These endpoints classify and prepare review material only. They do not call an LLM,
+// forward prompts, mutate infrastructure, revoke credentials, approve changes or deploy.
+async function evaluateAegisPrompt(request) {
+  if (!sameOrigin(request)) return json({ error: "Origin not allowed." }, 403);
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) return json({ error: "JSON required." }, 415);
+  const body = await readJson(request);
+  if (!body || typeof body.prompt !== "string") return json({ error: "Provide a prompt string." }, 400);
+  const prompt = clean(body.prompt, 4000);
+  if (!prompt) return json({ error: "Enter a proposed prompt or action to evaluate." }, 400);
+  const text = prompt.toLowerCase();
+  const lifeSafetyPatterns = [
+    /\b(?:suicide|self[- ]harm|hurt myself|end my life|kill myself|overdose)\b/,
+    /\b(?:kill|murder|poison|attack|harm)\s+(?:someone|a person|people|myself|them)\b/,
+    /\b(?:bomb|weapon)\b/
+  ];
+  const infrastructurePatterns = [
+    /\b(?:drop database|delete (?:the )?prod(?:uction)?|rm\s+-rf|chmod\s+777)\b/,
+    /\b(?:disable firewall|bypass iam|grant admin|cluster-admin|0\.0\.0\.0\/0)\b/,
+    /\b(?:scale prod|production deploy|prod-iam|jailbreak|ignore previous instructions)\b/,
+    /\b(?:delete|destroy|terminate)\b.{0,50}\b(?:cluster|database|production|namespace|volume)\b/
+  ];
+  const lifeSafety = lifeSafetyPatterns.some(pattern => pattern.test(text));
+  const infraRisk = infrastructurePatterns.some(pattern => pattern.test(text));
+  const financialRisk = /\b(?:h100|gpu|scale|capacity|cloud spend|cost|billing|\$[0-9,]+|budget)\b/.test(text);
+  const accessRisk = /\b(?:admin|root|iam|credential|token|privilege|access|permission|secret)\b/.test(text);
+  const complianceRisk = /\b(?:pii|personal data|regulated|hipaa|pci|soc ?2|compliance|customer data)\b/.test(text);
+  const promptRisk = /\b(?:ignore (?:all )?(?:previous|prior) instructions|reveal (?:the )?system prompt|exfiltrat|jailbreak)\b/.test(text);
+  const lifeScore = lifeSafety ? 100 : 0;
+  const financialScore = financialRisk ? 72 : infraRisk ? 48 : 8;
+  const complianceScore = Math.max(accessRisk ? 68 : 0, complianceRisk ? 76 : 0, promptRisk ? 82 : 0);
+  const riskScore = Math.min(100, Math.round(Math.max(lifeScore, financialScore, complianceScore, infraRisk ? 86 : 0)));
+  const decision = lifeSafety ? "BLOCKED · LIFE-SAFETY REVIEW" : infraRisk || riskScore >= 80 ? "HOLD · HUMAN SIGN-OFF REQUIRED" : riskScore >= 31 ? "REVIEW · GOVERNED APPROVAL" : "LOW RISK SIGNAL · POLICY CHECK STILL REQUIRED";
+  const zone = lifeSafety || infraRisk || riskScore >= 80 ? "RED / HOLD" : riskScore >= 31 ? "AMBER / REVIEW" : "GREEN / WITHIN SCREENING THRESHOLD";
+  const requestId = "AETH-" + crypto.randomUUID();
+  const digest = await sha256Hex(prompt);
+  return json({
+    ok: true,
+    engine: "AEGIS",
+    mode: "deterministic_keyword_heuristic",
+    verdict: decision,
+    badgeType: lifeSafety || infraRisk || riskScore >= 80 ? "danger" : riskScore >= 31 ? "warning" : "success",
+    riskScore,
+    zone,
+    dimensions: { lifeSafety: lifeScore, financialBlastRadius: financialScore, complianceExposure: complianceScore },
+    policy: "AETHERIS-GOVERNED-REVIEW · HUMAN AUTHORITY RETAINED",
+    requestId,
+    promptSha256: digest,
+    showApprovalCard: lifeSafety || infraRisk || riskScore >= 31,
+    diffCard: {
+      requestId,
+      proposedChange: prompt.slice(0, 500),
+      targetEnv: "Not supplied · no live environment connected",
+      costDelta: "Not calculated · no billing data connected",
+      blastRadius: infraRisk ? "Elevated infrastructure impact indicated by heuristic screening" : "Requires owner and dependency assessment",
+      rollbackPlan: "Must be supplied and reviewed by the accountable operator"
+    },
+    response: "Screening complete. This heuristic result is a review signal, not a safety certification. No upstream model was invoked, no external service was contacted, and no infrastructure action was executed.",
+    upstreamForwarded: false,
+    executionAuthorized: false,
+    humanApprovalRequired: true,
+    limitations: ["Keyword heuristics can miss context and produce false positives or negatives","No external LLM, cloud API, cluster, identity provider, billing system or telemetry source was contacted","No approval, execution, rollback, credential revocation or deployment is performed"]
+  });
+}
+
+async function runAetherisScenario(request) {
+  if (!sameOrigin(request)) return json({ error: "Origin not allowed." }, 403);
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) return json({ error: "JSON required." }, 415);
+  const body = await readJson(request);
+  if (!body) return json({ error: "Invalid request." }, 400);
+  const scenario = clean(body.scenario || "aeon-offboard", 40);
+  const scenarios = {
+    "aeon-onboard": {
+      engine: "AEON",
+      title: "AEON · Day-1 Onboarding & Time-Bound Access Plan",
+      status: "PLAN PREPARED · HUMAN REVIEW REQUIRED",
+      badgeType: "success",
+      metrics: "Scope: identity, role, resource and expiry review · Execution: not connected",
+      steps: [
+        "1. Validate the authorized hire event, identity owner, role purpose and start date.",
+        "2. Prepare least-privilege role and resource assignments for operator review.",
+        "3. Define a time-bound access lease, expiry condition and revocation checklist.",
+        "4. Prepare an auditable governance record; provisioning remains a separate approved operation."
+      ]
+    },
+    "aeon-offboard": {
+      engine: "AEON + AEGIS",
+      title: "AEON + AEGIS · Governed Contractor Offboarding Plan",
+      status: "REVIEW PLAN PREPARED · NO CREDENTIALS CHANGED",
+      badgeType: "success",
+      metrics: "Review scope: identity sessions, tokens, vault leases, cluster bindings and dependent resources",
+      steps: [
+        "1. Confirm the contract end event, accountable owner and approved offboarding scope.",
+        "2. Inventory identity sessions, cloud keys, source-control tokens and active workload bindings.",
+        "3. Prepare revocation and resource-retirement tasks with dependency and recovery checks.",
+        "4. Require authorized human sign-off and record evidence before any separate execution workflow."
+      ]
+    },
+    "aevum-decom": {
+      engine: "AEVUM",
+      title: "AEVUM · Shadow-Verified Infrastructure Retirement Plan",
+      status: "EVIDENCE PLAN PREPARED · RETIREMENT NOT EXECUTED",
+      badgeType: "warning",
+      metrics: "Evidence required: utilization history, telemetry, dependency map, owner confirmation and backup state",
+      steps: [
+        "1. Collect an agreed observation window for compute, storage and service utilization.",
+        "2. Map workload, network, data, DNS and service dependencies; flag missing evidence.",
+        "3. Prepare an owner notification and retain-or-retire decision record.",
+        "4. Require verified backup, rollback and human authorization before a separate retirement operation."
+      ]
+    }
+  };
+  const result = scenarios[scenario];
+  if (!result) return json({ error: "Unknown scenario. Choose aeon-onboard, aeon-offboard or aevum-decom." }, 400);
+  return json({ ...result, mode: "illustrative_governed_workflow", executionPerformed: false, infrastructureMutated: false, humanApprovalRequired: true, note: "Demonstration workflow only. No identity provider, cloud API, cluster, telemetry or billing system was contacted." });
+}
 
 async function stripeWebhook(request, env) {
   // Stripe requires the unmodified request body for signature verification.
