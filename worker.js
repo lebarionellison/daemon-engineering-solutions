@@ -52,6 +52,7 @@ export default {
     }
     if (path === "/api/aegis-check" && request.method === "POST") return evaluateAegisPrompt(request);
     if (path === "/api/preflight-simulator" && request.method === "POST") return runAetherisScenario(request);
+    if (path === "/api/kova-audit" && request.method === "POST") return runKovaAudit(request);
     if (path === "/api/preflight" && request.method === "POST") return createPreflight(request, env);
     if (path === "/api/baselines" && request.method === "POST") return createBaseline(request, env);
     if (path.startsWith("/api/baselines/") && request.method === "GET") return getBaseline(request, env, path);
@@ -224,6 +225,56 @@ async function runAetherisScenario(request) {
   const result = scenarios[scenario];
   if (!result) return json({ error: "Unknown scenario. Choose aeon-onboard, aeon-offboard or aevum-decom." }, 400);
   return json({ ...result, mode: "illustrative_governed_workflow", executionPerformed: false, infrastructureMutated: false, humanApprovalRequired: true, note: "Demonstration workflow only. No identity provider, cloud API, cluster, telemetry or billing system was contacted." });
+}
+
+
+async function runKovaAudit(request) {
+  if (!sameOrigin(request)) return json({ error: "Origin not allowed." }, 403);
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().includes("application/json")) return json({ error: "JSON required." }, 415);
+  const body = await readJson(request);
+  if (!body) return json({ error: "Invalid request." }, 400);
+  const mode = clean(body.mode || "wp-escape", 40);
+  const scenarios = {
+    "wp-escape": {
+      title: "KOVA Experience Layer + AVA Backend · Legacy Site Modernization",
+      status: "ASSESSMENT PLAN PREPARED",
+      badgeType: "success",
+      metrics: "Review scope: frontend experience, content model, integrations, hosting, accessibility and migration risk.",
+      steps: [
+        "1. Inventory current pages, forms, plugins, analytics, hosting and external dependencies.",
+        "2. Design the KOVA edge experience, responsive components and accessible customer journeys.",
+        "3. Map the existing backend and identify API, data and integration work for AVA to engineer.",
+        "4. Prepare a staged migration, validation checklist, rollback plan and owner approval gate."
+      ]
+    },
+    "ava-backend": {
+      title: "AVA Backend Engineering · API, Data & Workflow Modernization",
+      status: "BACKEND REVIEW PLAN PREPARED",
+      badgeType: "success",
+      metrics: "Review scope: API contracts, data model, query behavior, secrets, integrations, jobs and operational ownership.",
+      steps: [
+        "1. Map existing services, data stores, scheduled jobs, credentials and business-critical workflows.",
+        "2. Identify modernization candidates and define API and data compatibility requirements.",
+        "3. Propose migration sequencing, test coverage, observability and recovery controls.",
+        "4. Route any production change through explicit authorization, scoped credentials and human approval."
+      ]
+    },
+    "fullstack-app": {
+      title: "KOVA + AVA · Custom Web Application Architecture",
+      status: "REFERENCE ARCHITECTURE PREPARED",
+      badgeType: "warning",
+      metrics: "Layers: KOVA customer experience · AVA backend services · AETHERIS governance boundaries.",
+      steps: [
+        "1. Define customer journeys, tenant boundaries, roles and application data classification.",
+        "2. Design the KOVA interface and AVA API, data and workflow boundaries.",
+        "3. Specify AEGIS risk checks, AEON scoped identity lifecycle and AEVUM operational evidence where applicable.",
+        "4. Produce an implementation plan with test, security, approval, deployment and rollback gates."
+      ]
+    }
+  };
+  const result = scenarios[mode];
+  if (!result) return json({ error: "Unknown scenario. Choose wp-escape, ava-backend or fullstack-app." }, 400);
+  return json({ ...result, mode: "illustrative_architecture_assessment", executionPerformed: false, infrastructureMutated: false, humanApprovalRequired: true, note: "Planning simulation only. No site, database, cloud account, repository, identity provider or production system was inspected or changed. Metrics and deployment outcomes are not asserted." });
 }
 
 async function stripeWebhook(request, env) {
